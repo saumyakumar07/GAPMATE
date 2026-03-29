@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="navy">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Policy Recommendations - GapMate</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script>
+        (function() {
+            var saved = localStorage.getItem('gapmate-theme') || 'navy';
+            document.documentElement.setAttribute('data-theme', saved);
+        })();
+    </script>
+    <style>
+        :root {
+            --body-bg: linear-gradient(135deg, #0a1628 0%, #0d2137 50%, #0f2c4a 100%);
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --header-bg: rgba(10, 22, 40, 0.95);
+            --shape-color: rgba(59, 130, 246, 0.08);
+            --text-primary: #ffffff;
+            --text-muted: rgba(255, 255, 255, 0.65);
+            --shadow: 0 8px 32px rgba(0,0,0,0.5);
+            --btn-primary: linear-gradient(135deg, #1d4ed8, #3b82f6);
+            --logo-gradient: linear-gradient(135deg, #60a5fa, #93c5fd);
+            --card-border-radius: 20px;
+            --stat-top: linear-gradient(135deg, #1d4ed8, #3b82f6);
+            --dot-pattern-opacity: 1;
+            --heading-font: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+            --primary-gradient: linear-gradient(135deg, #1d4ed8, #3b82f6);
+            --secondary-gradient: linear-gradient(135deg, #1d4ed8, #3b82f6);
+            --success-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --warning-gradient: linear-gradient(135deg, #f6d365 0%, #fda085 100%);
+            --danger-gradient: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+            --info-gradient: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            --shadow-light: 0 8px 32px rgba(0,0,0,0.5);
+            --shadow-heavy: 0 8px 32px rgba(0,0,0,0.5);
+        }
+
+        html[data-theme="dark"] {
+            --body-bg: #0d0d0d;
+            --glass-bg: #1a1a1a;
+            --glass-border: #2a2a2a;
+            --header-bg: #111111;
+            --shape-color: transparent;
+            --text-primary: #e0e0e0;
+            --text-muted: #888888;
+            --shadow: 0 4px 16px rgba(0,0,0,0.8);
+            --btn-primary: linear-gradient(135deg, #264f78, #569cd6);
+            --logo-gradient: linear-gradient(135deg, #4ec9b0, #569cd6);
+            --stat-top: linear-gradient(135deg, #264f78, #569cd6);
+            --dot-pattern-opacity: 0;
+            --heading-font: 'Consolas', 'Courier New', monospace;
+
+            --primary-gradient: linear-gradient(135deg, #264f78, #569cd6);
+            --secondary-gradient: linear-gradient(135deg, #264f78, #569cd6);
+            --shadow-light: 0 4px 16px rgba(0,0,0,0.8);
+            --shadow-heavy: 0 4px 16px rgba(0,0,0,0.8);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--body-bg);
+            min-height: 100vh;
+            color: var(--text-primary);
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Ccircle cx='30' cy='30' r='1'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") repeat;
+            pointer-events: none;
+            z-index: 0;
+            opacity: var(--dot-pattern-opacity);
+        }
+
+        .floating-shapes { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+        html[data-theme="dark"] .floating-shapes { display: none; }
+        .shape { position: absolute; background: var(--shape-color); border-radius: 50%; animation: float 6s ease-in-out infinite; }
+        .shape:nth-child(1) { width: 80px; height: 80px; top: 20%; left: 10%; animation-delay: 0s; }
+        .shape:nth-child(2) { width: 120px; height: 120px; top: 60%; right: 10%; animation-delay: -2s; }
+        .shape:nth-child(3) { width: 60px; height: 60px; top: 80%; left: 30%; animation-delay: -4s; }
+        @keyframes float { 0%,100% { transform: translateY(0px) rotate(0deg); } 50% { transform: translateY(-20px) rotate(180deg); } }
+
+        .header {
+            position: sticky; top: 0; z-index: 10;
+            background: var(--header-bg); backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--glass-border); padding: 20px 0;
+        }
+        .header-content { max-width: 1400px; margin: 0 auto; padding: 0 30px; display: flex; justify-content: space-between; align-items: center; }
+        .logo {
+            font-size: 32px; font-weight: 800;
+            background: var(--logo-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+            display: flex; align-items: center; gap: 10px;
+        }
+        .logo i {
+            background: var(--logo-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+            font-size: 28px;
+        }
+        .nav-links { display: flex; gap: 15px; align-items: center; }
+
+        .theme-toggle-btn {
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 20px;
+            padding: 8px 18px;
+            color: white;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: background 0.2s ease;
+            white-space: nowrap;
+        }
+        .theme-toggle-btn:hover { background: rgba(255,255,255,0.2); }
+
+        .nav-links a { color: rgba(255,255,255,0.9); text-decoration: none; font-weight: 500; padding: 10px 20px; border-radius: 25px; transition: all 0.3s ease; }
+        .nav-links a:hover { background: rgba(255,255,255,0.1); transform: translateY(-2px); }
+
+        .main-container { position: relative; z-index: 5; max-width: 1400px; margin: 40px auto; padding: 0 30px 40px 30px; }
+
+        .page-header {
+            background: var(--glass-bg); backdrop-filter: blur(20px); border: 1px solid var(--glass-border);
+            border-radius: var(--card-border-radius); padding: 40px; margin-bottom: 30px; box-shadow: var(--shadow); text-align: center;
+        }
+        html[data-theme="dark"] .page-header { backdrop-filter: none; }
+
+        .page-title {
+            font-size: 2.5rem; font-weight: 800; font-family: var(--heading-font);
+            color: var(--text-primary); margin-bottom: 15px;
+        }
+        .page-subtitle { font-size: 1.1rem; color: var(--text-muted); margin-bottom: 25px; }
+        .back-btn {
+            background: var(--glass-bg); color: var(--text-primary);
+            padding: 10px 25px; border-radius: 25px; border: 1px solid var(--glass-border);
+            text-decoration: none; font-weight: 500; display: inline-flex; align-items: center; gap: 8px; transition: all 0.3s ease;
+        }
+        .back-btn:hover { background: var(--btn-primary); color: white; border-color: transparent; transform: translateY(-2px); }
+
+        .summary-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-bottom: 30px; }
+        .stat-card {
+            background: var(--glass-bg); backdrop-filter: blur(20px); border: 1px solid var(--glass-border);
+            border-radius: 16px; padding: 25px; text-align: center; transition: all 0.3s ease; position: relative; overflow: hidden;
+        }
+        html[data-theme="dark"] .stat-card { backdrop-filter: none; }
+        .stat-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: var(--stat-top); }
+        .stat-card:hover { transform: translateY(-5px) scale(1.02); box-shadow: var(--shadow); }
+        .stat-number { font-size: 2.2rem; font-weight: 800; color: var(--text-primary); margin-bottom: 8px; }
+        .stat-label { font-size: 0.9rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; }
+
+        .recommendations-section {
+            background: var(--glass-bg); backdrop-filter: blur(20px); border: 1px solid var(--glass-border);
+            border-radius: var(--card-border-radius); padding: 40px; margin-bottom: 30px; box-shadow: var(--shadow);
+        }
+        html[data-theme="dark"] .recommendations-section { backdrop-filter: none; }
+        .section-title { color: var(--text-primary); font-size: 1.8rem; font-weight: 700; font-family: var(--heading-font); margin-bottom: 25px; display: flex; align-items: center; gap: 12px; }
+
+        .tabs-container { margin-bottom: 30px; }
+        .tabs-nav { display: flex; gap: 15px; border-bottom: 2px solid var(--glass-border); padding-bottom: 15px; margin-bottom: 30px; flex-wrap: wrap; }
+        .tab-btn {
+            background: var(--glass-bg); border: 2px solid var(--glass-border); color: var(--text-muted);
+            padding: 12px 30px; border-radius: 30px; font-weight: 600; cursor: pointer; transition: all 0.3s ease;
+            display: flex; align-items: center; gap: 10px; font-size: 1rem;
+        }
+        .tab-btn:hover { background: rgba(255,255,255,0.1); transform: translateY(-2px); }
+        html[data-theme="dark"] .tab-btn:hover { background: #2a2a2a; }
+
+        /* Tab active states — keep priority-distinct colors */
+        .tab-btn.active {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+            border-color: transparent; color: white;
+            box-shadow: 0 8px 25px rgba(255,154,158,0.4); transform: translateY(-2px);
+        }
+        .tab-btn.active.medium-tab {
+            background: linear-gradient(135deg, #f6d365 0%, #fda085 100%);
+            box-shadow: 0 8px 25px rgba(245,158,11,0.4);
+            color: #111;
+        }
+        .tab-btn.active.low-tab {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            box-shadow: 0 8px 25px rgba(168,237,234,0.4);
+            color: #111;
+        }
+
+        .tab-content { display: none; animation: fadeIn 0.5s ease; }
+        .tab-content.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .accordion-item {
+            background: var(--glass-bg); border: 1px solid var(--glass-border);
+            border-radius: 16px; margin-bottom: 15px; transition: all 0.3s ease; overflow: hidden;
+        }
+        html[data-theme="dark"] .accordion-item { background: #1a1a1a; border-color: #2a2a2a; }
+        .accordion-item:hover { box-shadow: var(--shadow); }
+        html[data-theme="dark"] .accordion-item:hover { background: #1f1f1f; }
+        .accordion-item.high { border-top: 4px solid #ff9a9e; }
+        .accordion-item.medium { border-top: 4px solid #f6d365; }
+
+        .accordion-header { padding: 20px 25px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 15px; transition: all 0.3s ease; user-select: none; }
+        .accordion-header:hover { background: rgba(255,255,255,0.05); }
+        html[data-theme="dark"] .accordion-header:hover { background: #222222; }
+        .accordion-header-left { flex: 1; display: flex; flex-direction: column; gap: 8px; }
+        .accordion-title-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+        .control-id {
+            font-family: 'Courier New', monospace; font-weight: 700; font-size: 0.85rem;
+            background: rgba(255,255,255,0.15); padding: 6px 12px; border-radius: 8px; color: var(--text-primary);
+        }
+        html[data-theme="dark"] .control-id { background: #2a2a2a; }
+        .control-title-text { font-size: 1.1rem; font-weight: 600; color: var(--text-primary); flex: 1; }
+        .priority-badge { padding: 4px 12px; border-radius: 12px; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; white-space: nowrap; }
+        .priority-badge.high { background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%); color: white; }
+        .priority-badge.medium { background: linear-gradient(135deg, #f6d365 0%, #fda085 100%); color: white; }
+
+        .accordion-icon { width: 35px; height: 35px; background: rgba(255,255,255,0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: all 0.3s ease; flex-shrink: 0; }
+        html[data-theme="dark"] .accordion-icon { background: #2a2a2a; }
+        .accordion-icon i { color: var(--text-primary); transition: transform 0.3s ease; }
+        .accordion-item.active .accordion-icon { background: rgba(255,255,255,0.2); }
+        html[data-theme="dark"] .accordion-item.active .accordion-icon { background: #333333; }
+        .accordion-item.active .accordion-icon i { transform: rotate(180deg); }
+
+        .accordion-content { max-height: 0; overflow: hidden; transition: max-height 0.4s ease, padding 0.4s ease; padding: 0 25px; }
+        .accordion-item.active .accordion-content { max-height: 2000px; padding: 0 25px 25px 25px; }
+        .accordion-content-inner { padding-top: 15px; border-top: 1px solid var(--glass-border); }
+
+        .current-gap {
+            color: var(--text-muted); font-style: italic; margin-bottom: 20px; padding: 15px;
+            background: var(--glass-bg); border-radius: 10px; border-left: 3px solid var(--glass-border);
+        }
+        html[data-theme="dark"] .current-gap { background: #141414; border-left-color: #3a3a3a; }
+        .current-gap strong { color: var(--text-primary); display: block; margin-bottom: 8px; }
+
+        .recommendation-text {
+            color: var(--text-primary); line-height: 1.6; margin-bottom: 20px; padding: 15px;
+            background: var(--glass-bg); border-radius: 10px;
+        }
+        html[data-theme="dark"] .recommendation-text { background: #141414; }
+        .recommendation-text strong { color: var(--text-primary); display: block; margin-bottom: 10px; font-size: 1.05rem; }
+
+        .implementation-steps { margin-top: 20px; }
+        .implementation-steps h4 { color: var(--text-primary); font-size: 1.05rem; margin-bottom: 15px; display: flex; align-items: center; gap: 8px; }
+        .steps-list { list-style: none; padding: 0; counter-reset: step-counter; }
+        .steps-list li { color: var(--text-primary); padding: 12px 0; padding-left: 35px; position: relative; line-height: 1.6; }
+        .steps-list li::before {
+            content: counter(step-counter); counter-increment: step-counter;
+            position: absolute; left: 0; top: 12px;
+            background: var(--btn-primary); color: white;
+            width: 24px; height: 24px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 0.8rem; font-weight: 700;
+        }
+
+        .empty-state { text-align: center; padding: 60px 20px; color: var(--text-muted); }
+        .empty-state i { font-size: 4rem; margin-bottom: 20px; opacity: 0.5; display: block; }
+        .empty-state h3 { color: var(--text-primary); font-size: 1.5rem; margin-bottom: 10px; }
+
+        .ai-badge {
+            display: inline-flex; align-items: center; gap: 6px;
+            background: var(--btn-primary); color: white;
+            padding: 6px 14px; border-radius: 20px; font-size: 0.8rem; font-weight: 600; margin-bottom: 20px;
+        }
+
+        .export-section {
+            background: var(--glass-bg); backdrop-filter: blur(20px); border: 1px solid var(--glass-border);
+            border-radius: 16px; padding: 25px; text-align: center; box-shadow: var(--shadow);
+        }
+        html[data-theme="dark"] .export-section { backdrop-filter: none; }
+
+        .export-btn {
+            background: var(--btn-primary); color: white; padding: 15px 40px; border-radius: 25px;
+            border: none; font-weight: 600; cursor: pointer; transition: all 0.3s ease;
+            text-decoration: none; display: inline-flex; align-items: center; gap: 10px;
+            box-shadow: var(--shadow);
+        }
+        .export-btn:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+
+        .error-state {
+            background: rgba(255, 100, 100, 0.1); border: 1px solid rgba(255, 100, 100, 0.3);
+            border-radius: 12px; padding: 20px; text-align: center; color: var(--text-primary); margin-bottom: 20px;
+        }
+
+        /* PDF loading overlay */
+        .pdf-loading-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 10, 30, 0.75);
+            backdrop-filter: blur(6px);
+            z-index: 9999;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .pdf-loading-overlay.visible {
+            display: flex;
+        }
+
+        .pdf-loading-spinner {
+            width: 56px;
+            height: 56px;
+            border: 4px solid rgba(255, 255, 255, 0.2);
+            border-top-color: #569cd6;
+            border-radius: 50%;
+            animation: spin 0.9s linear infinite;
+        }
+
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        .pdf-loading-text {
+            color: var(--text-primary);
+            font-size: 1.1rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        @media (max-width: 768px) {
+            .accordion-title-row { flex-direction: column; align-items: flex-start; }
+            .summary-stats { grid-template-columns: repeat(2, 1fr); }
+            .nav-links { display: none; }
+            .page-title { font-size: 2rem; }
+            .tabs-nav { gap: 10px; }
+            .tab-btn { padding: 10px 20px; font-size: 0.9rem; }
+        }
+        @media (max-width: 480px) {
+            .summary-stats { grid-template-columns: 1fr; }
+            .control-title-text { font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-shapes">
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="shape"></div>
+    </div>
+
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <i class="fas fa-shield-alt"></i>
+                GapMate
+            </div>
+            <nav class="nav-links">
+                <button id="themeToggleBtn" class="theme-toggle-btn" onclick="toggleTheme()">🌙 Coder Dark</button>
+                <a href="/"><i class="fas fa-home"></i> Home</a>
+                <a href="#"><i class="fas fa-user-shield"></i> Admin Login</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <div class="page-header">
+            <h1 class="page-title">
+                <i class="fas fa-lightbulb"></i>
+                Policy Recommendations
+            </h1>
+            <p class="page-subtitle">
+                AI-generated recommendations to address compliance gaps and improve your security posture
+            </p>
+            <a href="/report" class="back-btn">
+                <i class="fas fa-arrow-left"></i>
+                Back to Report
+            </a>
+        </div>
+
+        <div class="summary-stats">
+            <div class="stat-card">
+                <div class="stat-number">{{ recommendations_count }}</div>
+                <div class="stat-label">Recommendations</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">{{ high_priority_count }}</div>
+                <div class="stat-label">High Priority</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">{{ estimated_days }}</div>
+                <div class="stat-label">Est. Implementation Days</div>
+            </div>
+        </div>
+
+        {% if not missing_controls and not partial_controls %}
+        <div class="recommendations-section">
+            <div class="error-state">
+                <i class="fas fa-exclamation-circle" style="font-size:2rem; display:block; margin-bottom:10px;"></i>
+                <strong>Could not generate AI recommendations.</strong><br>
+                Please ensure your <code>GEMINI_API_KEY</code> is set and try again.
+            </div>
+        </div>
+        {% else %}
+        <div class="recommendations-section">
+            <h3 class="section-title">
+                <i class="fas fa-robot"></i>
+                AI-Powered Recommendations
+            </h3>
+            <span class="ai-badge"><i class="fas fa-robot"></i> Generated by Gemini AI</span>
+
+            <div class="tabs-container">
+                <div class="tabs-nav">
+                    <button class="tab-btn active high-tab" onclick="switchTab('high')">
+                        <i class="fas fa-exclamation-circle"></i>
+                        High Priority ({{ missing_controls|length }})
+                    </button>
+                    <button class="tab-btn medium-tab" onclick="switchTab('medium')">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        Medium Priority ({{ partial_controls|length }})
+                    </button>
+                    <button class="tab-btn low-tab" onclick="switchTab('low')">
+                        <i class="fas fa-info-circle"></i>
+                        Low Priority
+                    </button>
+                </div>
+
+                <!-- High Priority (Missing Controls) -->
+                <div id="high-tab" class="tab-content active">
+                    {% if missing_controls %}
+                        {% for control_id, data in missing_controls.items() %}
+                        <div class="accordion-item high" id="accordion-high-{{ loop.index }}">
+                            <div class="accordion-header" onclick="toggleAccordion('accordion-high-{{ loop.index }}')">
+                                <div class="accordion-header-left">
+                                    <div class="accordion-title-row">
+                                        <span class="control-id">{{ control_id }}</span>
+                                        <span class="control-title-text">{{ data.title }}</span>
+                                        <span class="priority-badge high">High Priority</span>
+                                    </div>
+                                </div>
+                                <div class="accordion-icon">
+                                    <i class="fas fa-chevron-down"></i>
+                                </div>
+                            </div>
+                            <div class="accordion-content">
+                                <div class="accordion-content-inner">
+                                    <div class="current-gap">
+                                        <strong><i class="fas fa-info-circle"></i> Current Gap</strong>
+                                        This control is completely missing from your current policies.
+                                    </div>
+                                    <div class="recommendation-text">
+                                        <strong><i class="fas fa-star"></i> Recommendation</strong>
+                                        {{ data.recommendation }}
+                                    </div>
+                                    <div class="implementation-steps">
+                                        <h4><i class="fas fa-tasks"></i> Implementation Steps</h4>
+                                        <ol class="steps-list">
+                                            {% for step in data.steps %}
+                                            <li>{{ step }}</li>
+                                            {% endfor %}
+                                        </ol>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    {% else %}
+                        <div class="empty-state">
+                            <i class="fas fa-check-circle"></i>
+                            <h3>No Missing Controls</h3>
+                            <p>All controls have at least partial coverage.</p>
+                        </div>
+                    {% endif %}
+                </div>
+
+                <!-- Medium Priority (Partial Controls) -->
+                <div id="medium-tab" class="tab-content">
+                    {% if partial_controls %}
+                        {% for control_id, data in partial_controls.items() %}
+                        <div class="accordion-item medium" id="accordion-medium-{{ loop.index }}">
+                            <div class="accordion-header" onclick="toggleAccordion('accordion-medium-{{ loop.index }}')">
+                                <div class="accordion-header-left">
+                                    <div class="accordion-title-row">
+                                        <span class="control-id">{{ control_id }}</span>
+                                        <span class="control-title-text">{{ data.title }}</span>
+                                        <span class="priority-badge medium">Medium Priority</span>
+                                    </div>
+                                </div>
+                                <div class="accordion-icon">
+                                    <i class="fas fa-chevron-down"></i>
+                                </div>
+                            </div>
+                            <div class="accordion-content">
+                                <div class="accordion-content-inner">
+                                    <div class="current-gap">
+                                        <strong><i class="fas fa-info-circle"></i> Current Gap</strong>
+                                        This control is partially implemented but lacks some required elements.
+                                    </div>
+                                    <div class="recommendation-text">
+                                        <strong><i class="fas fa-star"></i> Recommendation</strong>
+                                        {{ data.recommendation }}
+                                    </div>
+                                    <div class="implementation-steps">
+                                        <h4><i class="fas fa-tasks"></i> Enhancement Steps</h4>
+                                        <ol class="steps-list">
+                                            {% for step in data.steps %}
+                                            <li>{{ step }}</li>
+                                            {% endfor %}
+                                        </ol>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    {% else %}
+                        <div class="empty-state">
+                            <i class="fas fa-check-circle"></i>
+                            <h3>No Partial Controls</h3>
+                            <p>All controls are either fully covered or missing.</p>
+                        </div>
+                    {% endif %}
+                </div>
+
+                <!-- Low Priority -->
+                <div id="low-tab" class="tab-content">
+                    <div class="empty-state">
+                        <i class="fas fa-smile"></i>
+                        <h3>No Low Priority Items</h3>
+                        <p>Focus on addressing high and medium priority items first.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+        <div class="export-section">
+            <h3 style="color: var(--text-primary); margin-bottom: 20px;">Export Recommendations</h3>
+            <a href="/export_recommendations_pdf" class="export-btn" id="exportRecommendationsBtn" onclick="showPdfOverlay()">
+                <i class="fas fa-file-pdf"></i> Export Recommendations as PDF
+            </a>
+        </div>
+    </div>
+
+    <!-- PDF generation loading overlay -->
+    <div class="pdf-loading-overlay" id="pdfLoadingOverlay">
+        <div class="pdf-loading-spinner"></div>
+        <div class="pdf-loading-text">Generating PDF&hellip;</div>
+    </div>
+
+    <script>
+        // ── Theme toggle ────────────────────────────────────────────────────────
+        (function() {
+            var STORAGE_KEY = 'gapmate-theme';
+            var DEFAULT_THEME = 'navy';
+
+            function applyTheme(theme) {
+                document.documentElement.setAttribute('data-theme', theme);
+                localStorage.setItem(STORAGE_KEY, theme);
+                var btn = document.getElementById('themeToggleBtn');
+                if (btn) {
+                    btn.innerHTML = theme === 'navy' ? '🌙 Coder Dark' : '🏢 Navy Pro';
+                }
+            }
+
+            function toggleTheme() {
+                var current = document.documentElement.getAttribute('data-theme') || DEFAULT_THEME;
+                applyTheme(current === 'navy' ? 'dark' : 'navy');
+            }
+
+            window.toggleTheme = toggleTheme;
+
+            document.addEventListener('DOMContentLoaded', function() {
+                var saved = localStorage.getItem(STORAGE_KEY) || DEFAULT_THEME;
+                applyTheme(saved);
+            });
+        })();
+
+        // Show overlay when PDF export is triggered; hide it once the browser
+        // navigates away (i.e. the download starts and the page regains focus).
+        function showPdfOverlay() {
+            const overlay = document.getElementById('pdfLoadingOverlay');
+            overlay.classList.add('visible');
+
+            // Hide overlay when the window regains focus after the download dialog
+            function hidePdfOverlay() {
+                overlay.classList.remove('visible');
+                window.removeEventListener('focus', hidePdfOverlay);
+            }
+            window.addEventListener('focus', hidePdfOverlay);
+
+            // Fallback: hide after 15 s in case focus event is not fired
+            setTimeout(hidePdfOverlay, 15000);
+        }
+
+        function toggleAccordion(accordionId) {
+            document.getElementById(accordionId).classList.toggle('active');
+        }
+
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+
+            const btn = document.querySelector(`.${tabName}-tab`);
+            const content = document.getElementById(`${tabName}-tab`);
+            if (btn) btn.classList.add('active');
+            if (content) content.classList.add('active');
+
+            document.querySelectorAll('.accordion-item').forEach(item => item.classList.remove('active'));
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+            const accordions = document.querySelectorAll('.accordion-item');
+            accordions.forEach((accordion, index) => {
+                accordion.style.opacity = '0';
+                accordion.style.transform = 'translateY(20px)';
+                setTimeout(() => {
+                    accordion.style.transition = 'all 0.5s ease';
+                    accordion.style.opacity = '1';
+                    accordion.style.transform = 'translateY(0)';
+                }, index * 80);
+            });
+
+            document.querySelectorAll('.stat-number').forEach(stat => {
+                const finalValue = parseInt(stat.textContent) || 0;
+                let currentValue = 0;
+                const increment = Math.max(1, finalValue / 20);
+                const timer = setInterval(() => {
+                    currentValue += increment;
+                    if (currentValue >= finalValue) {
+                        stat.textContent = finalValue;
+                        clearInterval(timer);
+                    } else {
+                        stat.textContent = Math.floor(currentValue);
+                    }
+                }, 100);
+            });
+        });
+    </script>
+</body>
+</html>

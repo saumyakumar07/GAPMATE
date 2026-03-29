@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="navy">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GapMate - Advanced Compliance Analysis</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script>
+        (function() {
+            var saved = localStorage.getItem('gapmate-theme') || 'navy';
+            document.documentElement.setAttribute('data-theme', saved);
+        })();
+    </script>
+    <style>
+        :root {
+            --body-bg: linear-gradient(135deg, #0a1628 0%, #0d2137 50%, #0f2c4a 100%);
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --header-bg: rgba(10, 22, 40, 0.95);
+            --shape-color: rgba(59, 130, 246, 0.08);
+            --text-primary: #ffffff;
+            --text-muted: rgba(255, 255, 255, 0.65);
+            --shadow: 0 8px 32px rgba(0,0,0,0.5);
+            --btn-primary: linear-gradient(135deg, #1d4ed8, #3b82f6);
+            --logo-gradient: linear-gradient(135deg, #60a5fa, #93c5fd);
+            --card-border-radius: 20px;
+            --stat-top: linear-gradient(135deg, #1d4ed8, #3b82f6);
+            --dot-pattern-opacity: 1;
+            --heading-font: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+            /* Legacy vars kept for compat */
+            --primary-gradient: linear-gradient(135deg, #1d4ed8, #3b82f6);
+            --secondary-gradient: linear-gradient(135deg, #1d4ed8, #3b82f6);
+            --success-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --shadow-light: 0 8px 32px rgba(0,0,0,0.5);
+            --shadow-heavy: 0 8px 32px rgba(0,0,0,0.5);
+        }
+
+        html[data-theme="dark"] {
+            --body-bg: #0d0d0d;
+            --glass-bg: #1a1a1a;
+            --glass-border: #2a2a2a;
+            --header-bg: #111111;
+            --shape-color: transparent;
+            --text-primary: #e0e0e0;
+            --text-muted: #888888;
+            --shadow: 0 4px 16px rgba(0,0,0,0.8);
+            --btn-primary: linear-gradient(135deg, #264f78, #569cd6);
+            --logo-gradient: linear-gradient(135deg, #4ec9b0, #569cd6);
+            --stat-top: linear-gradient(135deg, #264f78, #569cd6);
+            --dot-pattern-opacity: 0;
+            --heading-font: 'Consolas', 'Courier New', monospace;
+
+            --primary-gradient: linear-gradient(135deg, #264f78, #569cd6);
+            --secondary-gradient: linear-gradient(135deg, #264f78, #569cd6);
+            --shadow-light: 0 4px 16px rgba(0,0,0,0.8);
+            --shadow-heavy: 0 4px 16px rgba(0,0,0,0.8);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--body-bg);
+            min-height: 100vh;
+            color: var(--text-primary);
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Ccircle cx='30' cy='30' r='1'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") repeat;
+            pointer-events: none;
+            z-index: 0;
+            opacity: var(--dot-pattern-opacity);
+        }
+
+        .floating-shapes {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        html[data-theme="dark"] .floating-shapes {
+            display: none;
+        }
+
+        .shape {
+            position: absolute;
+            background: var(--shape-color);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .shape:nth-child(1) {
+            width: 80px;
+            height: 80px;
+            top: 20%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .shape:nth-child(2) {
+            width: 120px;
+            height: 120px;
+            top: 60%;
+            right: 10%;
+            animation-delay: -2s;
+        }
+
+        .shape:nth-child(3) {
+            width: 60px;
+            height: 60px;
+            top: 80%;
+            left: 30%;
+            animation-delay: -4s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+
+        .header {
+            z-index: 10;
+            background: var(--header-bg);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--glass-border);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 32px;
+            font-weight: 800;
+            background: var(--logo-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            background: var(--logo-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 28px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .theme-toggle-btn {
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 20px;
+            padding: 8px 18px;
+            color: white;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: background 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .theme-toggle-btn:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        .nav-links a {
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 10px 20px;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-links a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .nav-links a:hover::before {
+            left: 100%;
+        }
+
+        .nav-links a:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .main-container {
+            position: relative;
+            z-index: 5;
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 0 30px;
+        }
+
+        .hero-section {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            font-family: var(--heading-font);
+            color: var(--text-primary);
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            margin-bottom: 40px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.6;
+        }
+
+        .analysis-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--card-border-radius);
+            padding: 50px;
+            box-shadow: var(--shadow);
+            margin-bottom: 40px;
+            transition: all 0.3s ease;
+        }
+
+        html[data-theme="dark"] .analysis-card {
+            backdrop-filter: none;
+        }
+
+        .analysis-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow);
+        }
+
+        .form-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .form-group {
+            position: relative;
+        }
+
+        .form-group label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-primary);
+            font-weight: 600;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        .form-group label i {
+            font-size: 1rem;
+            color: var(--text-muted);
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        select {
+            width: 100%;
+            padding: 15px 15px 15px 45px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            color: var(--text-primary);
+            font-size: 16px;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        html[data-theme="dark"] select {
+            backdrop-filter: none;
+        }
+
+        input[type="file"] {
+            position: absolute;
+            left: -9999px;
+        }
+
+        select:focus {
+            outline: none;
+            border-color: rgba(255, 255, 255, 0.4);
+            background: var(--glass-bg);
+            transform: scale(1.02);
+        }
+
+        select option {
+            background: #111111;
+            color: white;
+        }
+
+        .file-upload-wrapper {
+            position: relative;
+            width: 100%;
+        }
+
+        .drop-zone {
+            border: 2px dashed rgba(255, 255, 255, 0.4);
+            border-radius: 16px;
+            padding: 40px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            position: relative;
+        }
+
+        html[data-theme="dark"] .drop-zone {
+            backdrop-filter: none;
+        }
+
+        .drop-zone:hover {
+            border-color: rgba(255, 255, 255, 0.7);
+            background: var(--glass-bg);
+        }
+
+        .drop-zone.drag-over {
+            border-color: #ffffff;
+            background: var(--glass-bg);
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+            transform: scale(1.02);
+        }
+
+        .drop-zone-icon {
+            font-size: 2.8rem;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+            display: block;
+            transition: all 0.3s ease;
+        }
+
+        .drop-zone:hover .drop-zone-icon,
+        .drop-zone.drag-over .drop-zone-icon {
+            color: var(--text-primary);
+            transform: translateY(-4px);
+        }
+
+        .drop-zone-main-text {
+            color: var(--text-primary);
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .drop-zone-sub-text {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .drop-zone-filename {
+            margin-top: 14px;
+            color: #a5f3fc;
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .drop-zone-filename.visible {
+            display: flex;
+        }
+
+        input[type="file"] {
+            position: absolute;
+            left: -9999px;
+            top: -9999px;
+        }
+
+        .analyze-btn {
+            background: var(--btn-primary);
+            color: white;
+            padding: 18px 60px;
+            border-radius: 50px;
+            border: none;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 0 auto;
+            box-shadow: var(--shadow);
+        }
+
+        .analyze-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .analyze-btn:hover::before {
+            left: 100%;
+        }
+
+        .analyze-btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: var(--shadow);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 60px;
+        }
+
+        .feature-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        html[data-theme="dark"] .feature-card {
+            backdrop-filter: none;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: var(--shadow);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            background: var(--btn-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .feature-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            font-family: var(--heading-font);
+            color: var(--text-primary);
+            margin-bottom: 15px;
+        }
+
+        .feature-description {
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        .loading-spinner {
+            display: none;
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .btn-text {
+            transition: opacity 0.3s ease;
+        }
+
+        /* How It Works section */
+        .how-it-works {
+            margin-top: 60px;
+        }
+
+        .how-it-works-title {
+            font-size: 2rem;
+            font-weight: 800;
+            font-family: var(--heading-font);
+            color: var(--text-primary);
+            text-align: center;
+            margin-bottom: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .steps-list-cards {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .step-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 28px 32px;
+            display: flex;
+            align-items: center;
+            gap: 28px;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+        }
+
+        html[data-theme="dark"] .step-card {
+            backdrop-filter: none;
+        }
+
+        .step-card:hover {
+            transform: translateX(6px);
+            box-shadow: var(--shadow);
+            background: var(--glass-bg);
+        }
+
+        .step-number {
+            font-size: 3rem;
+            font-weight: 900;
+            font-family: var(--heading-font);
+            background: var(--btn-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            min-width: 60px;
+            text-align: center;
+            line-height: 1;
+            flex-shrink: 0;
+        }
+
+        .step-content {
+            flex: 1;
+        }
+
+        .step-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 6px;
+        }
+
+        .step-description {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.55;
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .form-section {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .analysis-card {
+                padding: 30px 20px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .step-card {
+                padding: 20px;
+                gap: 16px;
+            }
+
+            .step-number {
+                font-size: 2.2rem;
+                min-width: 44px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-shapes">
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="shape"></div>
+    </div>
+
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <i class="fas fa-shield-alt"></i>
+                GapMate
+            </div>
+            <nav class="nav-links">
+                <button id="themeToggleBtn" class="theme-toggle-btn" onclick="toggleTheme()">🌙 Coder Dark</button>
+                <a href="#"><i class="fas fa-home"></i> Home</a>
+                <a href="#"><i class="fas fa-user-shield"></i> Admin Login</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <section class="hero-section">
+            <h1 class="hero-title">Advanced Compliance Analysis</h1>
+            <p class="hero-subtitle">
+                Leverage AI-powered gap analysis to ensure your policies meet industry standards.
+                Upload your documents and get instant insights across multiple frameworks.
+            </p>
+        </section>
+
+        <div class="analysis-card">
+            <form action="/analyze" method="post" enctype="multipart/form-data" id="analysisForm">
+                <div class="form-section">
+                    <div class="form-group">
+                        <label for="framework">
+                            <i class="fas fa-clipboard-list"></i>
+                            Select Compliance Framework
+                        </label>
+                        <div class="input-wrapper">
+                            <i class="fas fa-clipboard-list input-icon"></i>
+                            <select id="framework" name="framework" required>
+                                <option value="">Choose a framework...</option>
+                                <option value="iso27001">ISO 27001 - Information Security</option>
+                                <option value="nistcsf">NIST CSF 2.0 - Cybersecurity Framework</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>
+                            <i class="fas fa-file-upload"></i>
+                            Upload Policy Document
+                        </label>
+                        <div class="file-upload-wrapper">
+                            <div class="drop-zone" id="dropZone" onclick="document.getElementById('policyFile').click()">
+                                <i class="fas fa-cloud-upload-alt drop-zone-icon"></i>
+                                <div class="drop-zone-main-text">Drag &amp; Drop your PDF here</div>
+                                <div class="drop-zone-sub-text">or click to browse</div>
+                                <div class="drop-zone-filename" id="dropZoneFilename">
+                                    <i class="fas fa-file-pdf"></i>
+                                    <span id="dropZoneFilenameText"></span>
+                                </div>
+                            </div>
+                            <input type="file" id="policyFile" name="policy_file" accept=".pdf">
+                        </div>
+                    </div>
+                </div>
+
+                <div style="text-align: center;">
+                    <button type="submit" class="analyze-btn">
+                        <i class="fas fa-search"></i>
+                        <span class="btn-text">Start Analysis</span>
+                        <div class="loading-spinner"></div>
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-brain"></i>
+                </div>
+                <h3 class="feature-title">AI-Powered Analysis</h3>
+                <p class="feature-description">
+                    Advanced NLP algorithms automatically identify compliance gaps and map policy content to framework requirements.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <h3 class="feature-title">Visual Reports</h3>
+                <p class="feature-description">
+                    Get comprehensive visual reports with detailed gap analysis, coverage metrics, and actionable recommendations.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <h3 class="feature-title">Instant Results</h3>
+                <p class="feature-description">
+                    Save hours of manual review with automated analysis that delivers results in seconds, not days.
+                </p>
+            </div>
+        </div>
+
+        <!-- How It Works -->
+        <div class="how-it-works">
+            <h2 class="how-it-works-title">
+                <i class="fas fa-map-signs"></i>
+                How It Works
+            </h2>
+            <div class="steps-list-cards">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <div class="step-title">Upload your policy PDF document</div>
+                        <div class="step-description">Drag and drop or browse for your organisation's policy document in PDF format. We accept any ISO 27001-related policy file.</div>
+                    </div>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <div class="step-title">AI analyzes against ISO 27001 controls</div>
+                        <div class="step-description">Our Gemini-powered engine reads your document and maps every section against the full set of ISO 27001 controls, identifying covered, partial, and missing requirements.</div>
+                    </div>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <div class="step-title">Get actionable recommendations &amp; export reports</div>
+                        <div class="step-description">Review the detailed gap analysis report, generate prioritised AI recommendations, and export everything as a PDF or CSV for your team.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ── Theme toggle ────────────────────────────────────────────────────────
+        (function() {
+            var STORAGE_KEY = 'gapmate-theme';
+            var DEFAULT_THEME = 'navy';
+
+            function applyTheme(theme) {
+                document.documentElement.setAttribute('data-theme', theme);
+                localStorage.setItem(STORAGE_KEY, theme);
+                var btn = document.getElementById('themeToggleBtn');
+                if (btn) {
+                    btn.innerHTML = theme === 'navy' ? '🌙 Coder Dark' : '🏢 Navy Pro';
+                }
+            }
+
+            function toggleTheme() {
+                var current = document.documentElement.getAttribute('data-theme') || DEFAULT_THEME;
+                applyTheme(current === 'navy' ? 'dark' : 'navy');
+            }
+
+            window.toggleTheme = toggleTheme;
+
+            document.addEventListener('DOMContentLoaded', function() {
+                var saved = localStorage.getItem(STORAGE_KEY) || DEFAULT_THEME;
+                applyTheme(saved);
+            });
+        })();
+
+        // ── Drag-and-drop upload zone ──────────────────────────────────────────
+        (function () {
+            const dropZone = document.getElementById('dropZone');
+            const fileInput = document.getElementById('policyFile');
+            const filenameDiv = document.getElementById('dropZoneFilename');
+            const filenameText = document.getElementById('dropZoneFilenameText');
+
+            function showFilename(name) {
+                filenameText.textContent = name;
+                filenameDiv.classList.add('visible');
+            }
+
+            fileInput.addEventListener('change', function () {
+                if (fileInput.files.length > 0) {
+                    showFilename(fileInput.files[0].name);
+                }
+            });
+
+            dropZone.addEventListener('dragover', function (e) {
+                e.preventDefault();
+                dropZone.classList.add('drag-over');
+            });
+
+            dropZone.addEventListener('dragleave', function (e) {
+                // Only remove class if leaving the zone itself (not a child)
+                if (!dropZone.contains(e.relatedTarget)) {
+                    dropZone.classList.remove('drag-over');
+                }
+            });
+
+            dropZone.addEventListener('drop', function (e) {
+                e.preventDefault();
+                dropZone.classList.remove('drag-over');
+                const files = e.dataTransfer.files;
+                if (files.length > 0 && files[0].type === 'application/pdf') {
+                    // Assign the dropped file to the hidden input via DataTransfer
+                    const dt = new DataTransfer();
+                    dt.items.add(files[0]);
+                    fileInput.files = dt.files;
+                    showFilename(files[0].name);
+                } else if (files.length > 0) {
+                    alert('Please upload a PDF file.');
+                }
+            });
+        })();
+
+        // ── Analyse button loading state ────────────────────────────────────────
+        document.getElementById('analysisForm').addEventListener('submit', function (e) {
+            const submitBtn = document.querySelector('.analyze-btn');
+            const btnText = submitBtn.querySelector('.btn-text');
+            const spinner = submitBtn.querySelector('.loading-spinner');
+
+            btnText.style.opacity = '0';
+            spinner.style.display = 'block';
+            submitBtn.style.pointerEvents = 'none';
+
+            setTimeout(() => {
+                btnText.innerHTML = '<i class="fas fa-cog fa-spin"></i> Analyzing...';
+                btnText.style.opacity = '1';
+                spinner.style.display = 'none';
+            }, 500);
+        });
+
+        // ── Animate feature cards on scroll ────────────────────────────────────
+        document.addEventListener('DOMContentLoaded', function () {
+            const cards = document.querySelectorAll('.feature-card');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            });
+
+            cards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = `opacity 0.6s ease ${index * 0.2}s, transform 0.6s ease ${index * 0.2}s`;
+                observer.observe(card);
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+# Environment variables (contains API keys)
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environments
+.venv/
+venv/
+
+# Flask session files
+flask_session/
+
+# Uploaded files
+uploads/
+
+# IDE
+.vscode/
+.idea/

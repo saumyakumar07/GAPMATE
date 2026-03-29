@@ -1,0 +1,468 @@
+{
+    "A.5.1": {
+        "title": "Policies for information security",
+        "description": "A set of policies for information security shall be defined, approved by management, published and communicated to employees and relevant external parties.",
+        "keywords": ["information security policy", "documented", "approved", "management", "published", "communicated", "policy framework", "governance"]
+    },
+    "A.5.2": {
+        "title": "Information security roles and responsibilities",
+        "description": "Information security roles and responsibilities shall be defined and allocated according to the organization's needs.",
+        "keywords": ["roles", "responsibilities", "defined", "allocated", "RACI matrix", "accountability", "job descriptions"]
+    },
+    "A.5.3": {
+        "title": "Segregation of duties",
+        "description": "Conflicting duties and areas of responsibility shall be segregated to reduce opportunities for unauthorized or unintentional modification or misuse of the organization's assets.",
+        "keywords": ["segregation", "duties", "separation", "conflicting", "unauthorized access", "dual control", "checks and balances"]
+    },
+    "A.5.4": {
+        "title": "Management responsibilities",
+        "description": "Management shall require all personnel to apply information security in accordance with the established policies and procedures of the organization.",
+        "keywords": ["management", "responsibilities", "personnel", "compliance", "oversight", "leadership", "commitment"]
+    },
+    "A.5.5": {
+        "title": "Contact with authorities",
+        "description": "Appropriate contacts with relevant authorities shall be maintained.",
+        "keywords": ["authorities", "contacts", "regulatory", "law enforcement", "incident reporting", "compliance", "external parties"]
+    },
+    "A.5.6": {
+        "title": "Contact with special interest groups",
+        "description": "Appropriate contacts with special interest groups or other specialist security forums and professional associations shall be maintained.",
+        "keywords": ["special interest groups", "security forums", "professional associations", "networking", "information sharing", "community"]
+    },
+    "A.5.7": {
+        "title": "Threat intelligence",
+        "description": "Information relating to information security threats shall be collected and analyzed to produce threat intelligence.",
+        "keywords": ["threat intelligence", "threat analysis", "threat feeds", "IOCs", "TTPs", "threat landscape", "cyber threats", "threat hunting"]
+    },
+    "A.5.8": {
+        "title": "Information security in project management",
+        "description": "Information security shall be integrated into project management.",
+        "keywords": ["project management", "security integration", "SDLC", "project lifecycle", "security requirements", "project governance"]
+    },
+    "A.5.9": {
+        "title": "Inventory of information and other associated assets",
+        "description": "An inventory of information and other associated assets, including owners, shall be developed and maintained.",
+        "keywords": ["asset inventory", "asset register", "asset ownership", "information assets", "asset management", "CMDB", "asset tracking"]
+    },
+    "A.5.10": {
+        "title": "Acceptable use of information and other associated assets",
+        "description": "Rules for the acceptable use and procedures for handling information and other associated assets shall be identified, documented and implemented.",
+        "keywords": ["acceptable use policy", "AUP", "asset handling", "usage guidelines", "appropriate use", "asset procedures"]
+    },
+    "A.5.11": {
+        "title": "Return of assets",
+        "description": "All employees and external party users shall return all of the organization's assets in their possession upon termination of their employment, contract or agreement.",
+        "keywords": ["asset return", "termination", "offboarding", "asset recovery", "equipment return", "exit procedures"]
+    },
+    "A.5.12": {
+        "title": "Classification of information",
+        "description": "Information shall be classified according to the information security requirements of the organization based on confidentiality, integrity, availability and relevant interested party requirements.",
+        "keywords": ["information classification", "data classification", "confidentiality", "integrity", "availability", "classification scheme", "sensitive data"]
+    },
+    "A.5.13": {
+        "title": "Labelling of information",
+        "description": "An appropriate set of procedures for information labelling shall be developed and implemented in accordance with the information classification scheme adopted by the organization.",
+        "keywords": ["labelling", "classification labels", "marking", "data labels", "information marking", "classification marking"]
+    },
+    "A.5.14": {
+        "title": "Information transfer",
+        "description": "Information transfer rules, procedures, or agreements shall be in place for all types of transfer facilities within the organization and between the organization and external parties.",
+        "keywords": ["information transfer", "data transfer", "secure transfer", "file transfer", "transfer protocols", "external transfers"]
+    },
+    "A.5.15": {
+        "title": "Access control",
+        "description": "Rules to control physical and logical access to information and other associated assets shall be established and implemented based on business and information security requirements.",
+        "keywords": ["access control", "access management", "logical access", "physical access", "access rules", "authorization"]
+    },
+    "A.5.16": {
+        "title": "Identity management",
+        "description": "The full life cycle of identities shall be managed.",
+        "keywords": ["identity management", "identity lifecycle", "user provisioning", "identity governance", "IAM", "identity creation", "identity deletion"]
+    },
+    "A.5.17": {
+        "title": "Authentication information",
+        "description": "Allocation and management of authentication information shall be controlled by a management process, including advising personnel on appropriate handling of authentication information.",
+        "keywords": ["authentication", "credentials", "passwords", "authentication information", "credential management", "password policy"]
+    },
+    "A.5.18": {
+        "title": "Access rights",
+        "description": "Access rights to information and other associated assets shall be provisioned, reviewed, modified and removed in accordance with the organization's topic-specific policy on access control.",
+        "keywords": ["access rights", "permissions", "privileges", "access review", "access provisioning", "access modification", "access removal"]
+    },
+    "A.5.19": {
+        "title": "Information security in supplier relationships",
+        "description": "Processes and procedures shall be defined and implemented to manage information security risks associated with the use of supplier's products or services.",
+        "keywords": ["supplier relationships", "vendor management", "third party risk", "supply chain security", "supplier agreements", "vendor risk assessment"]
+    },
+    "A.5.20": {
+        "title": "Addressing information security within supplier agreements",
+        "description": "Relevant information security requirements shall be established and agreed with each supplier that may access, process, store, communicate, or provide IT infrastructure components for, the organization's information.",
+        "keywords": ["supplier agreements", "contracts", "security requirements", "SLA", "vendor contracts", "third party agreements"]
+    },
+    "A.5.21": {
+        "title": "Managing information security in the ICT supply chain",
+        "description": "Processes and procedures shall be defined and implemented to manage information security risks associated with ICT products and services supply chain.",
+        "keywords": ["ICT supply chain", "supply chain risk", "technology suppliers", "ICT vendors", "supply chain management", "technology risk"]
+    },
+    "A.5.22": {
+        "title": "Monitoring, review and change management of supplier services",
+        "description": "The organization shall regularly monitor, review and audit supplier service delivery.",
+        "keywords": ["supplier monitoring", "vendor review", "supplier audit", "service delivery", "supplier performance", "vendor oversight"]
+    },
+    "A.5.23": {
+        "title": "Information security for use of cloud services",
+        "description": "Processes for acquisition, use, management and exit from cloud services shall be established in accordance with the organization's information security requirements.",
+        "keywords": ["cloud security", "cloud services", "cloud governance", "cloud risk", "SaaS", "PaaS", "IaaS", "cloud adoption"]
+    },
+    "A.5.24": {
+        "title": "Information security incident management planning and preparation",
+        "description": "The organization shall plan and prepare for managing information security incidents by defining, establishing and communicating information security incident management processes, roles and responsibilities.",
+        "keywords": ["incident management", "incident response", "incident planning", "incident preparedness", "incident procedures", "IRP"]
+    },
+    "A.5.25": {
+        "title": "Assessment and decision on information security events",
+        "description": "The organization shall assess information security events and decide if they are to be categorized as information security incidents.",
+        "keywords": ["security events", "event assessment", "incident classification", "event analysis", "security monitoring", "event triage"]
+    },
+    "A.5.26": {
+        "title": "Response to information security incidents",
+        "description": "Information security incidents shall be responded to in accordance with the documented procedures.",
+        "keywords": ["incident response", "incident handling", "containment", "eradication", "recovery", "incident procedures"]
+    },
+    "A.5.27": {
+        "title": "Learning from information security incidents",
+        "description": "Knowledge gained from analyzing and resolving information security incidents shall be used to strengthen and improve the information security controls.",
+        "keywords": ["lessons learned", "incident analysis", "post-incident review", "continuous improvement", "root cause analysis", "incident learning"]
+    },
+    "A.5.28": {
+        "title": "Collection of evidence",
+        "description": "The organization shall establish and implement procedures for the identification, collection, acquisition and preservation of information that can serve as evidence.",
+        "keywords": ["evidence", "digital " , "forensics", "evidence preservation", "chain of custody", "forensic procedures", "evidence handling"]
+    },
+    "A.5.29": {
+        "title": "Information security during disruption",
+        "description": "The organization shall plan how to maintain information security at an appropriate level during disruption.",
+        "keywords": ["business continuity", "disruption", "crisis management", "security continuity", "resilience", "disaster recovery"]
+    },
+    "A.5.30": {
+        "title": "ICT readiness for business continuity",
+        "description": "ICT readiness shall be planned, implemented, maintained and tested based on business continuity objectives and ICT continuity requirements.",
+        "keywords": ["ICT continuity", "business continuity", "disaster recovery", "ICT resilience", "backup systems", "continuity planning"]
+    },
+    "A.5.31": {
+        "title": "Legal, statutory, regulatory and contractual requirements",
+        "description": "Legal, statutory, regulatory and contractual requirements relevant to information security and the organization's approach to meet these requirements shall be identified, documented and kept up to date.",
+        "keywords": ["legal requirements", "regulatory compliance", "statutory requirements", "contractual obligations", "GDPR", "compliance management"]
+    },
+    "A.5.32": {
+        "title": "Intellectual property rights",
+        "description": "The organization shall implement appropriate procedures to protect intellectual property rights.",
+        "keywords": ["intellectual property", "IP rights", "copyright", "patents", "trade secrets", "IP protection", "proprietary information"]
+    },
+    "A.5.33": {
+        "title": "Protection of records",
+        "description": "Records shall be protected from loss, destruction, falsification, unauthorized access and unauthorized release.",
+        "keywords": ["records protection", "record management", "document security", "record retention", "record integrity", "archival"]
+    },
+    "A.5.34": {
+        "title": "Privacy and protection of PII",
+        "description": "The organization shall identify and meet requirements regarding the preservation of privacy and protection of PII according to applicable laws and regulations and contractual requirements.",
+        "keywords": ["privacy", "PII", "personal data", "data protection", "GDPR", "privacy laws", "data privacy"]
+    },
+    "A.5.35": {
+        "title": "Independent review of information security",
+        "description": "The organization's approach to managing information security and its implementation shall be reviewed independently at planned intervals or when significant changes occur.",
+        "keywords": ["independent review", "security audit", "independent assessment", "third party review", "security evaluation", "compliance audit"]
+    },
+    "A.5.36": {
+        "title": "Compliance with policies, rules and standards for information security",
+        "description": "Compliance with the organization's information security policies, topic-specific policies, rules and standards shall be regularly reviewed.",
+        "keywords": ["compliance", "policy compliance", "compliance monitoring", "compliance review", "adherence", "policy enforcement"]
+    },
+    "A.5.37": {
+        "title": "Documented operating procedures",
+        "description": "Operating procedures for information processing systems shall be documented and made available to users who need them.",
+        "keywords": ["operating procedures", "documented procedures", "system procedures", "process documentation", "operational guidance", "SOPs"]
+    },
+    "A.6.1": {
+        "title": "Screening",
+        "description": "Background verification checks on all candidates for employment shall be carried out in accordance with relevant laws, regulations and ethics and shall be proportional to the business requirements, the classification of the information to be accessed and the perceived risks.",
+        "keywords": ["background screening", "background checks", "verification", "employment screening", "security clearance", "vetting"]
+    },
+    "A.6.2": {
+        "title": "Terms and conditions of employment",
+        "description": "The contractual agreements with employees and contractors shall state their and the organization's responsibilities for information security.",
+        "keywords": ["employment contracts", "terms and conditions", "contractual agreements", "employment terms", "security responsibilities", "job contracts"]
+    },
+    "A.6.3": {
+        "title": "Information security awareness, education and training",
+        "description": "All employees of the organization and, where relevant, contractors and third party users shall receive appropriate information security awareness, education and training and regular updates in organizational policies and procedures as relevant for their job function.",
+        "keywords": ["security awareness", "security training", "security education", "awareness program", "training program", "security culture"]
+    },
+    "A.6.4": {
+        "title": "Disciplinary process",
+        "description": "A formal and communicated disciplinary process shall be in place to take action against employees who have committed an information security breach.",
+        "keywords": ["disciplinary process", "disciplinary actions", "security violations", "breach consequences", "enforcement", "sanctions"]
+    },
+    "A.6.5": {
+        "title": "Responsibilities after termination or change of employment",
+        "description": "Information security responsibilities and duties that remain valid after termination or change of employment shall be defined, enforced and communicated to the employee or contractor.",
+        "keywords": ["termination", "offboarding", "post-employment", "change of employment", "ongoing responsibilities", "exit procedures"]
+    },
+    "A.6.6": {
+        "title": "Confidentiality or non-disclosure agreements",
+        "description": "Confidentiality or non-disclosure agreements reflecting the organization's needs for the protection of information shall be identified, documented, regularly reviewed and signed by employees and external parties.",
+        "keywords": ["NDA", "non-disclosure agreement", "confidentiality agreement", "confidentiality", "information protection", "trade secrets"]
+    },
+    "A.6.7": {
+        "title": "Remote working",
+        "description": "A policy and supporting security measures shall be implemented to manage the risks introduced by using mobile devices.",
+        "keywords": ["remote working", "teleworking", "mobile devices", "remote access", "work from home", "mobile security", "BYOD"]
+    },
+    "A.6.8": {
+        "title": "Information security event reporting",
+        "description": "All employees shall be made aware of their responsibility to report information security events as quickly as possible through appropriate management channels.",
+        "keywords": ["event reporting", "incident reporting", "security reporting", "whistleblowing", "reporting channels", "security events"]
+    },
+    "A.7.1": {
+        "title": "Physical security perimeters",
+        "description": "Physical security perimeters shall be defined and used to protect areas that contain either sensitive or critical information and information processing facilities.",
+        "keywords": ["physical perimeters", "security boundaries", "physical protection", "secure areas", "perimeter security", "physical barriers"]
+    },
+    "A.7.2": {
+        "title": "Physical entry",
+        "description": "Secure areas shall be protected by appropriate entry controls to ensure that only authorized personnel are allowed access.",
+        "keywords": ["physical entry", "access control", "entry controls", "authorized access", "physical access", "door controls", "card readers"]
+    },
+    "A.7.3": {
+        "title": "Securing offices, rooms and facilities",
+        "description": "Physical security for offices, rooms and facilities shall be designed and applied.",
+        "keywords": ["office security", "facility security", "room security", "physical design", "secure facilities", "building security"]
+    },
+    "A.7.4": {
+        "title": "Physical security monitoring",
+        "description": "Premises shall be continuously monitored for unauthorized physical access.",
+        "keywords": ["physical monitoring", "surveillance", "CCTV", "security cameras", "monitoring systems", "intrusion detection", "physical surveillance"]
+    },
+    "A.7.5": {
+        "title": "Protecting against physical and environmental threats",
+        "description": "Physical protection against natural disasters, malicious attack or accidents shall be designed and applied.",
+        "keywords": ["environmental threats", "natural disasters", "physical threats", "environmental protection", "fire protection", "flood protection"]
+    },
+    "A.7.6": {
+        "title": "Working in secure areas",
+        "description": "Procedures for working in secure areas shall be designed and applied.",
+        "keywords": ["secure areas", "restricted areas", "secure working", "area procedures", "controlled areas", "security zones"]
+    },
+    "A.7.7": {
+        "title": "Clear desk and clear screen",
+        "description": "A clear desk policy for papers and removable storage media and a clear screen policy for information processing facilities shall be adopted.",
+        "keywords": ["clear desk", "clear screen", "clean desk policy", "screen lock", "desk security", "workspace security"]
+    },
+    "A.7.8": {
+        "title": "Equipment siting and protection",
+        "description": "Equipment shall be sited and protected to reduce the risks from environmental threats and hazards, and opportunities for unauthorized access.",
+        "keywords": ["equipment protection", "equipment siting", "hardware protection", "equipment security", "physical equipment", "environmental hazards"]
+    },
+    "A.7.9": {
+        "title": "Security of assets off-premises",
+        "description": "Off-site assets shall be protected.",
+        "keywords": ["off-premises", "off-site assets", "remote assets", "asset protection", "external assets", "mobile assets"]
+    },
+    "A.7.10": {
+        "title": "Storage media",
+        "description": "Storage media shall be managed according to the classification scheme adopted by the organization.",
+        "keywords": ["storage media", "removable media", "media handling", "media security", "USB", "CD/DVD", "tape storage"]
+    },
+    "A.7.11": {
+        "title": "Supporting utilities",
+        "description": "Information processing facilities shall be protected from power failures and other disruptions caused by failures in supporting utilities.",
+        "keywords": ["supporting utilities", "power supply", "UPS", "utilities", "power protection", "electrical systems", "backup power"]
+    },
+    "A.7.12": {
+        "title": "Cabling security",
+        "description": "Cables carrying power, data or supporting information services shall be protected from interception, interference or damage.",
+        "keywords": ["cabling security", "cable protection", "network cables", "power cables", "cable management", "cable interference"]
+    },
+    "A.7.13": {
+        "title": "Equipment maintenance",
+        "description": "Equipment shall be maintained correctly to ensure its continued availability, integrity and confidentiality.",
+        "keywords": ["equipment maintenance", "hardware maintenance", "preventive maintenance", "equipment servicing", "maintenance procedures"]
+    },
+    "A.7.14": {
+        "title": "Secure disposal or re-use of equipment",
+        "description": "Items of equipment containing storage media shall be verified to ensure that any sensitive data and licensed software has been removed or securely overwritten prior to disposal or re-use.",
+        "keywords": ["secure disposal", "equipment disposal", "data sanitization", "secure wiping", "equipment reuse", "media destruction"]
+    },
+    "A.8.1": {
+        "title": "User endpoint devices",
+        "description": "Information stored on, processed by or accessible via user endpoint devices shall be protected.",
+        "keywords": ["endpoint devices", "user devices", "laptops", "mobile devices", "endpoint security", "device management", "MDM"]
+    },
+    "A.8.2": {
+        "title": "Privileged access rights",
+        "description": "The allocation and use of privileged access rights shall be restricted and controlled.",
+        "keywords": ["privileged access", "admin rights", "elevated privileges", "privileged accounts", "administrative access", "root access", "sudo"]
+    },
+    "A.8.3": {
+        "title": "Information access restriction",
+        "description": "Access to information and application system functions shall be restricted in accordance with the access control policy.",
+        "keywords": ["access restriction", "information access", "application access", "access controls", "data access", "system access"]
+    },
+    "A.8.4": {
+        "title": "Access to source code",
+        "description": "Read and write access to source code, development tools and software libraries shall be appropriately managed.",
+        "keywords": ["source code", "code access", "development tools", "software libraries", "code repository", "version control", "Git"]
+    },
+    "A.8.5": {
+        "title": "Secure authentication",
+        "description": "Secure authentication technologies and procedures shall be implemented based on access restrictions and the topic-specific policy on access control.",
+        "keywords": ["authentication", "secure authentication", "MFA", "multi-factor authentication", "2FA", "biometric", "strong authentication"]
+    },
+    "A.8.6": {
+        "title": "Capacity management",
+        "description": "The use of resources shall be monitored, tuned and projections made of future capacity requirements to ensure the required system performance.",
+        "keywords": ["capacity management", "resource monitoring", "performance monitoring", "capacity planning", "system performance", "resource utilization"]
+    },
+    "A.8.7": {
+        "title": "Protection against malware",
+        "description": "Protection against malware shall be implemented and supported by appropriate user awareness.",
+        "keywords": ["malware protection", "antivirus", "anti-malware", "malware detection", "endpoint protection", "virus protection"]
+    },
+    "A.8.8": {
+        "title": "Management of technical vulnerabilities",
+        "description": "Information about technical vulnerabilities of information systems being used shall be obtained in a timely fashion, the organization's exposure to such vulnerabilities evaluated and appropriate measures taken to address the associated risk.",
+        "keywords": ["vulnerability management", "patch management", "vulnerability assessment", "security patches", "vulnerability scanning", "CVE"]
+    },
+    "A.8.9": {
+        "title": "Configuration management",
+        "description": "Configurations, including security configurations, of hardware, software, services and networks shall be established, documented, implemented, monitored and reviewed.",
+        "keywords": ["configuration management", "security configuration", "baseline configuration", "configuration control", "hardening", "configuration monitoring"]
+    },
+    "A.8.10": {
+        "title": "Information deletion",
+        "description": "Information stored in information systems, devices or in any other storage media shall be deleted when no longer required.",
+        "keywords": ["data deletion", "secure deletion", "data retention", "data disposal", "information deletion", "data lifecycle"]
+    },
+    "A.8.11": {
+        "title": "Data masking",
+        "description": "Data masking shall be used in accordance with the organization's topic-specific policy on access control and other related topic-specific policies, and business requirements, taking applicable legislation into consideration.",
+        "keywords": ["data masking", "data anonymization", "data obfuscation", "data pseudonymization", "sensitive data", "privacy protection"]
+    },
+    "A.8.12": {
+        "title": "Data leakage prevention",
+        "description": "Data leakage prevention measures shall be applied to systems, networks and any other devices that process, store or transmit sensitive information.",
+        "keywords": ["data leakage prevention", "DLP", "data loss prevention", "data exfiltration", "data protection", "sensitive data monitoring"]
+    },
+    "A.8.13": {
+        "title": "Information backup",
+        "description": "Backup copies of information, software and systems shall be made and tested regularly in accordance with an agreed backup policy.",
+        "keywords": ["backup", "data backup", "backup policy", "backup testing", "restore procedures", "backup verification"]
+    },
+    "A.8.14": {
+        "title": "Redundancy of information processing facilities",
+        "description": "Information processing facilities shall be implemented with redundancy sufficient to meet availability requirements.",
+        "keywords": ["redundancy", "high availability", "failover", "fault tolerance", "system redundancy", "availability", "disaster recovery"]
+    },
+    "A.8.15": {
+        "title": "Logging",
+        "description": "Logs that record activities, exceptions, faults and other relevant events shall be produced, stored, protected and analysed.",
+        "keywords": ["logging", "audit logs", "system logs", "log management", "log analysis", "event logging", "SIEM"]
+    },
+    "A.8.16": {
+        "title": "Monitoring activities",
+        "description": "Networks, systems and applications shall be monitored for anomalous behaviour and appropriate actions taken to evaluate potential information security incidents.",
+        "keywords": ["monitoring", "security monitoring", "anomaly detection", "behavioral analysis", "network monitoring", "system monitoring", "SOC"]
+    },
+    "A.8.17": {
+        "title": "Clock synchronization",
+        "description": "The clocks of all relevant information processing systems within the organization or security domain shall be synchronized to a single reference time source.",
+        "keywords": ["clock synchronization", "time synchronization", "NTP", "time stamps", "system clocks", "time source"]
+    },
+    "A.8.18": {
+        "title": "Use of privileged utility programs",
+        "description": "The use of utility programs that might be capable of overriding system and application controls shall be restricted and tightly controlled.",
+        "keywords": ["utility programs", "privileged utilities", "system utilities", "admin tools", "privileged tools", "system override"]
+    },
+    "A.8.19": {
+        "title": "Installation of software on operational systems",
+        "description": "Procedures shall be implemented to control the installation of software on operational systems.",
+        "keywords": ["software installation", "software control", "change management", "software deployment", "unauthorized software", "application control"]
+    },
+    "A.8.20": {
+        "title": "Networks security",
+        "description": "Networks and network devices shall be managed and controlled to protect information in systems and applications.",
+        "keywords": ["network security", "network management", "network devices", "network protection", "network controls", "firewall"]
+    },
+    "A.8.21": {
+        "title": "Security of network services",
+        "description": "Security mechanisms, service levels and management requirements of all network services shall be identified and included in network services agreements, whether these services are provided in-house or outsourced.",
+        "keywords": ["network services", "service security", "network agreements", "service levels", "network SLA", "managed services"]
+    },
+    "A.8.22": {
+        "title": "Segregation of networks",
+        "description": "Groups of information services, users and information systems shall be segregated on networks.",
+        "keywords": ["network segregation", "network segmentation", "VLAN", "network isolation", "network separation", "micro-segmentation"]
+    },
+    "A.8.23": {
+        "title": "Web filtering",
+        "description": "Access to external websites shall be managed to reduce exposure to malicious content.",
+        "keywords": ["web filtering", "content filtering", "web proxy", "URL filtering", "internet filtering", "web security", "malicious websites"]
+    },
+    "A.8.24": {
+        "title": "Use of cryptography",
+        "description": "Rules for the effective use of cryptography, including cryptographic key management, shall be defined and implemented.",
+        "keywords": ["cryptography", "encryption", "key management", "cryptographic controls", "data encryption", "crypto", "PKI"]
+    },
+    "A.8.25": {
+        "title": "Secure development life cycle",
+        "description": "Rules for the secure development of software and systems shall be established and applied.",
+        "keywords": ["secure development", "SDLC", "secure coding", "development lifecycle", "security requirements", "secure design"]
+    },
+    "A.8.26": {
+        "title": "Application security requirements",
+        "description": "Information security requirements shall be identified, specified and approved when developing or acquiring applications.",
+        "keywords": ["application security", "security requirements", "application development", "software security", "security specifications"]
+    },
+    "A.8.27": {
+        "title": "Secure system architecture and engineering principles",
+        "description": "Principles for engineering secure systems shall be established, documented, maintained and applied to any information system implementation efforts.",
+        "keywords": ["system architecture", "secure architecture", "engineering principles", "security design", "architectural security", "system design"]
+    },
+    "A.8.28": {
+        "title": "Secure coding",
+        "description": "Secure coding principles shall be applied to software development.",
+        "keywords": ["secure coding", "coding standards", "code security", "secure programming", "coding practices", "code review", "static analysis"]
+    },
+    "A.8.29": {
+        "title": "Security testing in development and acceptance",
+        "description": "Security testing processes shall be defined and implemented in the development life cycle.",
+        "keywords": ["security testing", "penetration testing", "vulnerability testing", "code testing", "application testing", "security validation"]
+    },
+    "A.8.30": {
+        "title": "Outsourced development",
+        "description": "The organization shall direct, monitor and review the activities related to outsourced system development.",
+        "keywords": ["outsourced development", "third party development", "vendor development", "outsourcing", "development contracts"]
+    },
+    "A.8.31": {
+        "title": "Separation of development, test and production environments",
+        "description": "Development, testing and production environments shall be separated to reduce the risks of unauthorized access or changes to the production environment.",
+        "keywords": ["environment separation", "development environment", "test environment", "production environment", "environment isolation"]
+    },
+    "A.8.32": {
+        "title": "Change management",
+        "description": "Changes to information processing facilities and information systems shall be subject to change management procedures.",
+        "keywords": ["change management", "change control", "change procedures", "change approval", "configuration changes", "system changes"]
+    },
+    "A.8.33": {
+        "title": "Test information",
+        "description": "Test information shall be selected carefully, protected and controlled.",
+        "keywords": ["test information", "test data", "test data management", "data masking", "synthetic data", "test environments"]
+    },
+    "A.8.34": {         
+        "title": "Protection of information systems during audit testing",
+        "description": "Audit tests and other assurance activities involving assessment of operational systems shall be planned and agreed between the tester and appropriate management.",
+        "keywords": ["audit testing", "system auditing", "penetration testing", "security assessment", "audit procedures", "system testing"]
+    }
+}
+

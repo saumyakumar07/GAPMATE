@@ -1,0 +1,517 @@
+{
+    "GV.OC-01": {
+        "title": "Organizational Context: Mission and Cybersecurity Risk",
+        "description": "The organizational mission is understood and informs cybersecurity risk management. Priorities, constraints, and risk tolerances are established and communicated.",
+        "keywords": ["organizational mission", "mission statement", "cybersecurity strategy", "risk tolerance", "strategic objectives", "organizational context", "business priorities"]
+    },
+    "GV.OC-02": {
+        "title": "Organizational Context: Internal and External Stakeholders",
+        "description": "Internal and external stakeholders are understood, and their needs and expectations regarding cybersecurity risk management are identified and considered.",
+        "keywords": ["stakeholders", "internal stakeholders", "external stakeholders", "stakeholder expectations", "stakeholder needs", "interested parties", "stakeholder engagement"]
+    },
+    "GV.OC-03": {
+        "title": "Organizational Context: Legal and Regulatory Requirements",
+        "description": "Legal, regulatory, and contractual requirements regarding cybersecurity — including privacy and civil liberties obligations — are understood and managed.",
+        "keywords": ["legal requirements", "regulatory requirements", "compliance", "contractual obligations", "privacy", "civil liberties", "regulations", "legal obligations", "compliance requirements"]
+    },
+    "GV.OC-04": {
+        "title": "Organizational Context: Critical Objectives and Capabilities",
+        "description": "Critical objectives, capabilities, and services that external stakeholders depend on or that are needed to achieve the organization's mission are understood and communicated.",
+        "keywords": ["critical objectives", "critical capabilities", "critical services", "mission critical", "business continuity", "essential functions", "core services"]
+    },
+    "GV.OC-05": {
+        "title": "Organizational Context: Dependencies and Infrastructure",
+        "description": "Outcomes, capabilities, and services that the organization depends on are understood and communicated, including dependencies on external systems and infrastructure.",
+        "keywords": ["dependencies", "critical infrastructure", "external dependencies", "service dependencies", "infrastructure dependencies", "supply chain", "third party dependencies"]
+    },
+    "GV.RM-01": {
+        "title": "Risk Management Strategy: Objectives and Stakeholder Agreement",
+        "description": "Risk management objectives are established and agreed to by organizational stakeholders, and communicated across the organization.",
+        "keywords": ["risk management objectives", "risk strategy", "risk appetite", "risk tolerance", "stakeholder agreement", "risk governance", "risk framework"]
+    },
+    "GV.RM-02": {
+        "title": "Risk Management Strategy: Risk Appetite and Tolerance",
+        "description": "Risk appetite and risk tolerance statements are established, communicated, and maintained to guide organizational cybersecurity risk decisions.",
+        "keywords": ["risk appetite", "risk tolerance", "risk threshold", "acceptable risk", "risk statements", "risk posture", "risk level"]
+    },
+    "GV.RM-03": {
+        "title": "Risk Management Strategy: Enterprise Risk Integration",
+        "description": "Cybersecurity risk management activities and outcomes are included in enterprise risk management (ERM) processes, and the results inform and improve each other.",
+        "keywords": ["enterprise risk management", "ERM", "risk integration", "risk processes", "organizational risk", "risk consolidation", "risk reporting"]
+    },
+    "GV.RM-04": {
+        "title": "Risk Management Strategy: Risk Response Direction",
+        "description": "Strategic direction that describes appropriate risk response options is established and communicated, including criteria for accepting, avoiding, mitigating, and transferring risk.",
+        "keywords": ["risk response", "risk treatment", "risk acceptance", "risk avoidance", "risk mitigation", "risk transfer", "strategic direction", "risk options"]
+    },
+    "GV.RM-05": {
+        "title": "Risk Management Strategy: Communication Lines",
+        "description": "Lines of communication across the organization are established for cybersecurity risks, including risks from suppliers and other third parties.",
+        "keywords": ["communication", "risk communication", "escalation", "reporting lines", "information sharing", "risk escalation", "cybersecurity communication"]
+    },
+    "GV.RM-06": {
+        "title": "Risk Management Strategy: Standardized Risk Calculation",
+        "description": "A standardized method for calculating, documenting, categorizing, and prioritizing cybersecurity risks is established and communicated.",
+        "keywords": ["risk calculation", "risk scoring", "risk prioritization", "risk categorization", "risk documentation", "risk methodology", "risk assessment method", "risk quantification"]
+    },
+    "GV.RM-07": {
+        "title": "Risk Management Strategy: Opportunities and Positive Risk",
+        "description": "Strategic opportunities (positive risks) are characterized and are included in organizational cybersecurity risk discussions and decisions.",
+        "keywords": ["positive risk", "opportunities", "strategic opportunities", "risk opportunities", "innovation", "risk-reward", "upside risk"]
+    },
+    "GV.RR-01": {
+        "title": "Roles, Responsibilities, and Authorities: Leadership Accountability",
+        "description": "Organizational leadership is responsible and accountable for cybersecurity risk and fosters a culture that is risk-aware, ethical, and continually improving.",
+        "keywords": ["leadership accountability", "board oversight", "executive responsibility", "cybersecurity culture", "risk-aware culture", "tone at the top", "C-suite", "CISO", "board of directors"]
+    },
+    "GV.RR-02": {
+        "title": "Roles, Responsibilities, and Authorities: Defined Roles",
+        "description": "Roles, responsibilities, and authorities related to cybersecurity risk management are established, communicated, and enforced.",
+        "keywords": ["roles", "responsibilities", "authorities", "RACI", "job descriptions", "cybersecurity roles", "security responsibilities", "accountability", "defined roles"]
+    },
+    "GV.RR-03": {
+        "title": "Roles, Responsibilities, and Authorities: Resource Allocation",
+        "description": "Adequate resources are allocated commensurate with the cybersecurity risk strategy, roles, responsibilities, and policies.",
+        "keywords": ["resource allocation", "budget", "funding", "cybersecurity investment", "staffing", "resources", "security budget", "workforce"]
+    },
+    "GV.RR-04": {
+        "title": "Roles, Responsibilities, and Authorities: Human Resources",
+        "description": "Cybersecurity is included in human resources practices, including personnel screening, onboarding, offboarding, and performance evaluations.",
+        "keywords": ["human resources", "HR", "personnel screening", "background checks", "onboarding", "offboarding", "termination", "performance evaluation", "workforce management"]
+    },
+    "GV.PO-01": {
+        "title": "Policy: Cybersecurity Risk Policy",
+        "description": "Policy for managing cybersecurity risks is established based on organizational context, cybersecurity strategy, and priorities and is communicated and enforced.",
+        "keywords": ["cybersecurity policy", "security policy", "policy establishment", "policy communication", "policy enforcement", "risk policy", "information security policy"]
+    },
+    "GV.PO-02": {
+        "title": "Policy: Policy Review and Update",
+        "description": "Policy for managing cybersecurity risks is reviewed, updated, communicated, and enforced to reflect changes in requirements, threats, technology, and organizational mission.",
+        "keywords": ["policy review", "policy update", "policy maintenance", "policy revision", "periodic review", "policy lifecycle", "policy management"]
+    },
+    "GV.OV-01": {
+        "title": "Oversight: Risk Management Strategy Review",
+        "description": "Cybersecurity risk management strategy outcomes are reviewed to inform and adjust strategy and direction.",
+        "keywords": ["oversight", "strategy review", "management review", "governance review", "performance review", "cybersecurity oversight", "board oversight"]
+    },
+    "GV.OV-02": {
+        "title": "Oversight: Strategy Adequacy Review",
+        "description": "The cybersecurity risk management strategy is reviewed and adjusted to ensure coverage of organizational requirements and risks.",
+        "keywords": ["strategy adequacy", "coverage review", "risk coverage", "strategy adjustment", "governance", "strategic review", "risk management review"]
+    },
+    "GV.OV-03": {
+        "title": "Oversight: Performance Evaluation",
+        "description": "Organizational cybersecurity risk management performance is evaluated and reviewed for adjustments needed.",
+        "keywords": ["performance evaluation", "performance metrics", "KPI", "KRI", "cybersecurity metrics", "risk metrics", "measurement", "continuous improvement"]
+    },
+    "GV.SC-01": {
+        "title": "Supply Chain Risk Management: Program and Strategy",
+        "description": "A cybersecurity supply chain risk management program, strategy, objectives, policies, and processes are established and agreed to by organizational stakeholders.",
+        "keywords": ["supply chain risk", "SCRM", "C-SCRM", "supply chain program", "vendor risk management", "third party risk", "supply chain policy", "supply chain strategy"]
+    },
+    "GV.SC-02": {
+        "title": "Supply Chain Risk Management: Roles and Responsibilities",
+        "description": "Cybersecurity roles and responsibilities for suppliers, customers, and partners are established, communicated, and coordinated internally and externally.",
+        "keywords": ["supply chain roles", "supplier responsibilities", "vendor roles", "third party responsibilities", "partner roles", "supply chain accountability"]
+    },
+    "GV.SC-03": {
+        "title": "Supply Chain Risk Management: Integration with Enterprise Risk",
+        "description": "Cybersecurity supply chain risk management is integrated into cybersecurity and enterprise risk management, risk assessment, and improvement processes.",
+        "keywords": ["supply chain integration", "enterprise risk", "third party risk integration", "vendor risk assessment", "supply chain assessment", "risk integration"]
+    },
+    "GV.SC-04": {
+        "title": "Supply Chain Risk Management: Supplier Prioritization",
+        "description": "Suppliers are known and prioritized by criticality to the organization's mission, objectives, and operations.",
+        "keywords": ["supplier inventory", "vendor inventory", "supplier prioritization", "critical suppliers", "vendor criticality", "third party inventory", "supplier register"]
+    },
+    "GV.SC-05": {
+        "title": "Supply Chain Risk Management: Supply Chain Requirements in Contracts",
+        "description": "Requirements to address cybersecurity risks in supply chains are established, prioritized, and integrated into contracts and other types of agreements with suppliers and other relevant third parties.",
+        "keywords": ["supplier contracts", "vendor contracts", "security requirements", "contractual requirements", "SLA", "third party agreements", "supply chain contracts", "procurement"]
+    },
+    "GV.SC-06": {
+        "title": "Supply Chain Risk Management: Due Diligence",
+        "description": "Planning and due diligence are performed to reduce risks before entering into formal supplier or other third-party relationships.",
+        "keywords": ["due diligence", "vendor assessment", "supplier evaluation", "pre-contract assessment", "vendor vetting", "third party due diligence", "onboarding assessment"]
+    },
+    "GV.SC-07": {
+        "title": "Supply Chain Risk Management: Ongoing Supplier Risk Monitoring",
+        "description": "The risks posed by a supplier, their products and services, and other third parties are understood, recorded, prioritized, assessed, responded to, and monitored over the course of the relationship.",
+        "keywords": ["supplier monitoring", "vendor monitoring", "ongoing assessment", "third party monitoring", "supplier risk", "continuous monitoring", "vendor performance"]
+    },
+    "GV.SC-08": {
+        "title": "Supply Chain Risk Management: Supplier Incident Planning",
+        "description": "Relevant suppliers and other third parties are included in incident planning activities.",
+        "keywords": ["supplier incident response", "vendor incident", "third party incident", "supply chain incident", "incident planning", "supplier notification", "vendor coordination"]
+    },
+    "GV.SC-09": {
+        "title": "Supply Chain Risk Management: Integration into Risk Programs",
+        "description": "Supply chain security practices are integrated into cybersecurity and enterprise risk management programs, policies, and procedures.",
+        "keywords": ["supply chain practices", "security practices", "procurement security", "acquisition security", "supply chain integration", "vendor security practices"]
+    },
+    "GV.SC-10": {
+        "title": "Supply Chain Risk Management: Post-Relationship Activities",
+        "description": "Cybersecurity supply chain risk management plans include provisions for activities that occur after the conclusion of a partnership or supply chain relationship.",
+        "keywords": ["offboarding", "contract termination", "supplier offboarding", "post-relationship", "decommissioning", "asset recovery", "access revocation", "end of contract"]
+    },
+    "ID.AM-01": {
+        "title": "Asset Management: Hardware Inventory",
+        "description": "Inventories of hardware managed by the organization are maintained, including physical devices and systems.",
+        "keywords": ["hardware inventory", "asset inventory", "physical assets", "devices", "endpoints", "servers", "hardware register", "CMDB", "asset management"]
+    },
+    "ID.AM-02": {
+        "title": "Asset Management: Software and Services Inventory",
+        "description": "Inventories of software, services, and systems managed by the organization are maintained.",
+        "keywords": ["software inventory", "application inventory", "services inventory", "software assets", "licensed software", "IT assets", "systems inventory", "CMDB"]
+    },
+    "ID.AM-03": {
+        "title": "Asset Management: Network Communication Representations",
+        "description": "Representations of the organization's authorized network communication and internal and external network data flows are maintained.",
+        "keywords": ["network diagram", "data flow diagram", "network map", "authorized communications", "network topology", "data flows", "network architecture", "communication diagram"]
+    },
+    "ID.AM-04": {
+        "title": "Asset Management: External Service Inventories",
+        "description": "Inventories of services provided by suppliers are maintained, including cloud services and external service providers.",
+        "keywords": ["external services", "cloud services", "service inventory", "supplier services", "SaaS", "cloud inventory", "third party services", "vendor services"]
+    },
+    "ID.AM-05": {
+        "title": "Asset Management: Asset Prioritization",
+        "description": "Assets are prioritized based on classification, criticality, resources, and impact on the mission.",
+        "keywords": ["asset prioritization", "asset classification", "critical assets", "asset criticality", "asset ranking", "business impact", "asset value", "data classification"]
+    },
+    "ID.AM-07": {
+        "title": "Asset Management: Data Inventories",
+        "description": "Inventories of data and corresponding metadata for designated data types are maintained.",
+        "keywords": ["data inventory", "data catalog", "data classification", "metadata", "data types", "sensitive data", "data assets", "data register", "data management"]
+    },
+    "ID.AM-08": {
+        "title": "Asset Management: Asset Lifecycle Management",
+        "description": "Systems, hardware, software, services, and data are managed throughout their life cycles.",
+        "keywords": ["asset lifecycle", "lifecycle management", "decommissioning", "asset disposal", "end of life", "asset retirement", "system lifecycle", "hardware disposal"]
+    },
+    "ID.RA-01": {
+        "title": "Risk Assessment: Vulnerability Identification",
+        "description": "Vulnerabilities in assets are identified, validated, and recorded.",
+        "keywords": ["vulnerability management", "vulnerability scanning", "vulnerability assessment", "CVE", "patch management", "vulnerability identification", "security scanning", "penetration testing"]
+    },
+    "ID.RA-02": {
+        "title": "Risk Assessment: Cyber Threat Intelligence",
+        "description": "Cyber threat intelligence is received from information sharing forums and sources.",
+        "keywords": ["threat intelligence", "CTI", "ISAC", "information sharing", "threat feeds", "IOCs", "TTPs", "threat information", "cyber threats", "threat landscape"]
+    },
+    "ID.RA-03": {
+        "title": "Risk Assessment: Internal and External Threat Identification",
+        "description": "Internal and external threats to the organization are identified and recorded.",
+        "keywords": ["threat identification", "threat actors", "insider threat", "external threats", "threat assessment", "threat catalog", "threat register", "threat modeling"]
+    },
+    "ID.RA-04": {
+        "title": "Risk Assessment: Likelihood and Impact Analysis",
+        "description": "Potential impacts and likelihoods of threats exploiting vulnerabilities are identified and recorded.",
+        "keywords": ["likelihood", "impact analysis", "risk analysis", "threat likelihood", "vulnerability impact", "risk assessment", "risk scoring", "impact assessment"]
+    },
+    "ID.RA-05": {
+        "title": "Risk Assessment: Risk Understanding and Prioritization",
+        "description": "Threats, vulnerabilities, likelihoods, and impacts are used to understand inherent risk and inform risk response prioritization.",
+        "keywords": ["inherent risk", "risk prioritization", "risk ranking", "risk response", "risk-based prioritization", "risk register", "residual risk"]
+    },
+    "ID.RA-06": {
+        "title": "Risk Assessment: Risk Response Planning",
+        "description": "Risk responses are chosen, prioritized, planned, tracked, and communicated.",
+        "keywords": ["risk response", "risk treatment", "risk mitigation plan", "risk tracking", "remediation plan", "risk acceptance", "risk register", "POA&M"]
+    },
+    "ID.RA-07": {
+        "title": "Risk Assessment: Change and Exception Management",
+        "description": "Changes and exceptions are managed, assessed for risk impact, communicated to relevant stakeholders, and monitored over time.",
+        "keywords": ["change management", "exceptions", "risk exceptions", "change assessment", "change control", "exception management", "change request", "impact assessment"]
+    },
+    "ID.IM-01": {
+        "title": "Improvement: Evaluations",
+        "description": "Improvements are identified from evaluations — including tests, assessments, exercises, and reviews — of organizational cybersecurity risk management processes.",
+        "keywords": ["evaluations", "assessments", "cybersecurity assessment", "gap analysis", "audit findings", "lessons learned", "continuous improvement", "review findings"]
+    },
+    "ID.IM-02": {
+        "title": "Improvement: Security Tests and Exercises",
+        "description": "Improvements are identified from security tests and exercises, including those done in coordination with suppliers and relevant third parties.",
+        "keywords": ["security testing", "penetration testing", "red team", "tabletop exercise", "security exercises", "drill", "wargame", "testing findings", "exercise outcomes"]
+    },
+    "ID.IM-03": {
+        "title": "Improvement: Operational Process Improvements",
+        "description": "Improvements are identified from execution of operational processes, procedures, and activities.",
+        "keywords": ["operational improvement", "process improvement", "procedure review", "lessons learned", "after action review", "operational feedback", "continuous improvement"]
+    },
+    "ID.IM-04": {
+        "title": "Improvement: Incident Response and Cybersecurity Plans",
+        "description": "Incident response plans and other cybersecurity plans that affect operations are established, communicated, maintained, and improved.",
+        "keywords": ["incident response plan", "cybersecurity plan", "plan maintenance", "plan testing", "plan improvement", "response procedures", "playbook", "security plans"]
+    },
+    "PR.AA-01": {
+        "title": "Identity Management, Authentication, and Access Control: Credential Management",
+        "description": "Identities and credentials for authorized users, services, and hardware are managed by the organization.",
+        "keywords": ["identity management", "credential management", "user accounts", "service accounts", "IAM", "privileged accounts", "user provisioning", "access management"]
+    },
+    "PR.AA-02": {
+        "title": "Identity Management, Authentication, and Access Control: Identity Proofing",
+        "description": "Identities are proofed and bound to credentials based on the context of interactions.",
+        "keywords": ["identity proofing", "identity verification", "credential binding", "identity assurance", "account verification", "user verification", "identity vetting"]
+    },
+    "PR.AA-03": {
+        "title": "Identity Management, Authentication, and Access Control: Authentication",
+        "description": "Users, services, and hardware are authenticated.",
+        "keywords": ["authentication", "multi-factor authentication", "MFA", "two-factor authentication", "2FA", "single sign-on", "SSO", "password", "biometrics", "authentication mechanism"]
+    },
+    "PR.AA-04": {
+        "title": "Identity Management, Authentication, and Access Control: Identity Assertions",
+        "description": "Identity assertions are protected, conveyed, and verified.",
+        "keywords": ["identity assertions", "tokens", "certificates", "PKI", "federated identity", "SAML", "OAuth", "OpenID", "identity federation", "token validation"]
+    },
+    "PR.AA-05": {
+        "title": "Identity Management, Authentication, and Access Control: Access Permissions",
+        "description": "Access permissions, entitlements, and authorizations are defined in a policy, managed, enforced, and reviewed.",
+        "keywords": ["access permissions", "access rights", "entitlements", "authorization", "least privilege", "need to know", "role-based access control", "RBAC", "access review", "privileged access"]
+    },
+    "PR.AA-06": {
+        "title": "Identity Management, Authentication, and Access Control: Physical Access",
+        "description": "Physical access to assets is managed, monitored, and enforced commensurate with risk.",
+        "keywords": ["physical access", "physical security", "badge access", "access control", "facility security", "physical access control", "visitor management", "secure areas"]
+    },
+    "PR.AT-01": {
+        "title": "Awareness and Training: General Awareness Training",
+        "description": "Personnel are provided with awareness and training so that they possess the knowledge and skills to perform general tasks with cybersecurity risks in mind.",
+        "keywords": ["security awareness", "cybersecurity training", "user training", "awareness program", "security training", "phishing training", "employee training", "security education"]
+    },
+    "PR.AT-02": {
+        "title": "Awareness and Training: Specialized Role Training",
+        "description": "Individuals in specialized roles are provided with awareness and training so that they possess the knowledge and skills to perform relevant tasks with cybersecurity risks in mind.",
+        "keywords": ["specialized training", "role-based training", "privileged user training", "administrator training", "technical training", "security professional", "advanced training", "certifications"]
+    },
+    "PR.DS-01": {
+        "title": "Data Security: Data-at-Rest Protection",
+        "description": "The confidentiality, integrity, and availability of data-at-rest are protected.",
+        "keywords": ["data at rest", "encryption at rest", "data protection", "storage encryption", "database encryption", "disk encryption", "data security", "confidentiality"]
+    },
+    "PR.DS-02": {
+        "title": "Data Security: Data-in-Transit Protection",
+        "description": "The confidentiality, integrity, and availability of data-in-transit are protected.",
+        "keywords": ["data in transit", "encryption in transit", "TLS", "SSL", "secure transmission", "network encryption", "transport layer security", "secure communications"]
+    },
+    "PR.DS-10": {
+        "title": "Data Security: Data-in-Use Protection",
+        "description": "The confidentiality, integrity, and availability of data-in-use are protected.",
+        "keywords": ["data in use", "memory protection", "runtime protection", "data processing security", "confidential computing", "data usage", "processing security"]
+    },
+    "PR.DS-11": {
+        "title": "Data Security: Backup and Recovery",
+        "description": "Backups of data are created, protected, maintained, and tested.",
+        "keywords": ["backup", "data backup", "backup testing", "recovery", "restore", "backup policy", "offsite backup", "backup verification", "data recovery", "business continuity"]
+    },
+    "PR.PS-01": {
+        "title": "Platform Security: Configuration Management",
+        "description": "Configuration management practices are established and applied.",
+        "keywords": ["configuration management", "baseline configuration", "hardening", "secure configuration", "CIS benchmarks", "STIG", "configuration baseline", "system hardening"]
+    },
+    "PR.PS-02": {
+        "title": "Platform Security: Software Maintenance",
+        "description": "Software is maintained, replaced, and removed commensurate with risk.",
+        "keywords": ["patch management", "software updates", "software maintenance", "patching", "vulnerability remediation", "software lifecycle", "end of life software", "software removal"]
+    },
+    "PR.PS-03": {
+        "title": "Platform Security: Hardware Maintenance",
+        "description": "Hardware is maintained, replaced, and removed commensurate with risk.",
+        "keywords": ["hardware maintenance", "hardware lifecycle", "hardware replacement", "firmware updates", "hardware disposal", "end of life hardware", "equipment maintenance"]
+    },
+    "PR.PS-04": {
+        "title": "Platform Security: Log Generation",
+        "description": "Log records are generated and made available for continuous monitoring.",
+        "keywords": ["logging", "log management", "audit logs", "log generation", "event logging", "SIEM", "security logs", "audit trail", "log collection"]
+    },
+    "PR.PS-05": {
+        "title": "Platform Security: Unauthorized Software Prevention",
+        "description": "Installation and execution of unauthorized software are prevented.",
+        "keywords": ["application whitelisting", "application allowlisting", "unauthorized software", "software control", "application control", "blacklisting", "software restriction", "unauthorized applications"]
+    },
+    "PR.PS-06": {
+        "title": "Platform Security: Secure Software Development",
+        "description": "Secure software development practices are integrated, and their security is checked.",
+        "keywords": ["secure development", "SDLC", "DevSecOps", "secure coding", "code review", "static analysis", "SAST", "DAST", "software security", "security testing", "secure by design"]
+    },
+    "PR.IR-01": {
+        "title": "Technology Infrastructure Resilience: Network Protection",
+        "description": "Networks and environments are protected from unauthorized logical access and usage.",
+        "keywords": ["network security", "firewall", "network segmentation", "DMZ", "network access control", "NAC", "network protection", "perimeter security", "zero trust"]
+    },
+    "PR.IR-02": {
+        "title": "Technology Infrastructure Resilience: Environmental Threats",
+        "description": "The organization's technology assets are protected from environmental threats.",
+        "keywords": ["environmental controls", "physical security", "data center security", "UPS", "fire suppression", "temperature control", "humidity control", "environmental protection", "disaster prevention"]
+    },
+    "PR.IR-03": {
+        "title": "Technology Infrastructure Resilience: Resilience Mechanisms",
+        "description": "Mechanisms are implemented to achieve resilience requirements in normal and adverse situations.",
+        "keywords": ["resilience", "high availability", "redundancy", "failover", "fault tolerance", "disaster recovery", "business continuity", "resilience mechanisms", "redundant systems"]
+    },
+    "PR.IR-04": {
+        "title": "Technology Infrastructure Resilience: Resource Capacity",
+        "description": "Adequate resource capacity to ensure availability is maintained.",
+        "keywords": ["capacity management", "capacity planning", "resource availability", "availability", "scalability", "performance management", "infrastructure capacity"]
+    },
+    "DE.CM-01": {
+        "title": "Continuous Monitoring: Network Monitoring",
+        "description": "Networks and network services are monitored to find potentially adverse events.",
+        "keywords": ["network monitoring", "IDS", "IPS", "intrusion detection", "network analysis", "traffic monitoring", "SIEM", "network security monitoring", "NSM"]
+    },
+    "DE.CM-02": {
+        "title": "Continuous Monitoring: Physical Environment Monitoring",
+        "description": "The physical environment is monitored to find potentially adverse events.",
+        "keywords": ["physical monitoring", "surveillance", "CCTV", "physical security monitoring", "access monitoring", "physical intrusion detection", "environmental monitoring"]
+    },
+    "DE.CM-03": {
+        "title": "Continuous Monitoring: Personnel Activity Monitoring",
+        "description": "Personnel activity and technology usage are monitored to find potentially adverse events.",
+        "keywords": ["user monitoring", "insider threat monitoring", "DLP", "data loss prevention", "user behavior analytics", "UBA", "UEBA", "employee monitoring", "activity monitoring"]
+    },
+    "DE.CM-06": {
+        "title": "Continuous Monitoring: External Service Provider Monitoring",
+        "description": "External service provider activities and services are monitored to find potentially adverse events.",
+        "keywords": ["vendor monitoring", "third party monitoring", "supplier monitoring", "external provider monitoring", "cloud monitoring", "SaaS monitoring", "third party activities"]
+    },
+    "DE.CM-09": {
+        "title": "Continuous Monitoring: Computing Hardware and Software Monitoring",
+        "description": "Computing hardware and software, runtime environments, and their data are monitored to find potentially adverse events.",
+        "keywords": ["endpoint monitoring", "EDR", "host monitoring", "file integrity monitoring", "FIM", "runtime monitoring", "application monitoring", "system monitoring", "SIEM"]
+    },
+    "DE.AE-02": {
+        "title": "Adverse Event Analysis: Event Analysis",
+        "description": "Potentially adverse events are analyzed to better understand associated activities.",
+        "keywords": ["event analysis", "security analysis", "log analysis", "alert analysis", "incident analysis", "threat analysis", "behavioral analysis", "anomaly analysis"]
+    },
+    "DE.AE-03": {
+        "title": "Adverse Event Analysis: Information Correlation",
+        "description": "Information is correlated from multiple sources to achieve integrated situational awareness.",
+        "keywords": ["correlation", "log correlation", "SIEM", "event correlation", "data aggregation", "situational awareness", "threat correlation", "alert aggregation"]
+    },
+    "DE.AE-04": {
+        "title": "Adverse Event Analysis: Impact and Scope Estimation",
+        "description": "The estimated impact and scope of adverse events are understood.",
+        "keywords": ["impact assessment", "scope assessment", "incident scope", "blast radius", "impact analysis", "damage assessment", "affected systems", "incident impact"]
+    },
+    "DE.AE-06": {
+        "title": "Adverse Event Analysis: Notification to Authorized Staff",
+        "description": "Information on adverse events is provided to authorized staff and tools.",
+        "keywords": ["alerting", "notifications", "alert escalation", "security alerts", "incident notification", "security operations", "SOC", "alert management"]
+    },
+    "DE.AE-07": {
+        "title": "Adverse Event Analysis: Threat Intelligence Integration",
+        "description": "Cyber threat intelligence and other contextual information are integrated into the analysis of adverse events.",
+        "keywords": ["threat intelligence", "CTI integration", "IOCs", "TTPs", "threat context", "intelligence-driven", "threat enrichment", "contextual analysis"]
+    },
+    "DE.AE-08": {
+        "title": "Adverse Event Analysis: Incident Declaration",
+        "description": "Incidents are declared when adverse events meet the defined criteria.",
+        "keywords": ["incident declaration", "incident criteria", "incident threshold", "declaring incidents", "incident triage", "event escalation", "incident identification"]
+    },
+    "RS.MA-01": {
+        "title": "Incident Management: Response Plan Execution",
+        "description": "The incident response plan is executed in coordination with relevant third parties once an incident is declared.",
+        "keywords": ["incident response plan", "IRP", "incident execution", "response coordination", "third party coordination", "incident management", "response activation"]
+    },
+    "RS.MA-02": {
+        "title": "Incident Management: Incident Triage and Validation",
+        "description": "Incident reports are triaged and validated.",
+        "keywords": ["incident triage", "incident validation", "incident classification", "initial assessment", "incident verification", "false positive", "alert triage"]
+    },
+    "RS.MA-03": {
+        "title": "Incident Management: Incident Categorization and Prioritization",
+        "description": "Incidents are categorized and prioritized.",
+        "keywords": ["incident categorization", "incident prioritization", "incident classification", "severity levels", "incident severity", "priority levels", "criticality classification"]
+    },
+    "RS.MA-04": {
+        "title": "Incident Management: Incident Escalation",
+        "description": "Incidents are escalated or elevated as needed.",
+        "keywords": ["incident escalation", "escalation procedures", "escalation paths", "incident elevation", "management notification", "escalation criteria", "escalation matrix"]
+    },
+    "RS.MA-05": {
+        "title": "Incident Management: Recovery Initiation Criteria",
+        "description": "The criteria for initiating incident recovery are applied.",
+        "keywords": ["recovery criteria", "recovery initiation", "incident recovery", "recovery decision", "eradication criteria", "recovery threshold", "containment completion"]
+    },
+    "RS.AN-03": {
+        "title": "Incident Analysis: Root Cause Analysis",
+        "description": "Analysis is performed to establish what has taken place during an incident and the root cause of the incident.",
+        "keywords": ["root cause analysis", "RCA", "forensic analysis", "incident investigation", "post-incident analysis", "cause determination", "incident reconstruction"]
+    },
+    "RS.AN-06": {
+        "title": "Incident Analysis: Investigation Records",
+        "description": "Actions performed during an investigation are recorded, and the records' integrity and provenance are preserved.",
+        "keywords": ["investigation records", "forensic evidence", "chain of custody", "evidence preservation", "investigation documentation", "audit trail", "forensics", "evidence integrity"]
+    },
+    "RS.AN-07": {
+        "title": "Incident Analysis: Incident Cause Documentation",
+        "description": "Incident cause is determined and documented.",
+        "keywords": ["incident documentation", "cause documentation", "incident report", "post-incident report", "incident findings", "root cause documentation"]
+    },
+    "RS.AN-08": {
+        "title": "Incident Analysis: Incident Magnitude Estimation",
+        "description": "An incident's magnitude is estimated and validated.",
+        "keywords": ["incident magnitude", "impact estimation", "incident scope", "data breach scope", "affected users", "incident size", "damage estimation", "breach scope"]
+    },
+    "RS.CO-02": {
+        "title": "Incident Response Reporting and Communication: Stakeholder Notification",
+        "description": "Internal and external stakeholders are notified of incidents in a timely manner.",
+        "keywords": ["incident notification", "stakeholder notification", "breach notification", "incident communication", "regulatory notification", "customer notification", "timely notification"]
+    },
+    "RS.CO-03": {
+        "title": "Incident Response Reporting and Communication: Information Sharing",
+        "description": "Information is shared with designated internal and external stakeholders as defined in the incident response plan.",
+        "keywords": ["information sharing", "incident reporting", "external reporting", "regulatory reporting", "law enforcement", "ISAC", "incident sharing", "coordinated disclosure"]
+    },
+    "RS.MI-01": {
+        "title": "Incident Mitigation: Incident Containment",
+        "description": "Incidents are contained.",
+        "keywords": ["containment", "incident containment", "isolation", "network isolation", "system isolation", "quarantine", "containment strategy", "damage limitation"]
+    },
+    "RS.MI-02": {
+        "title": "Incident Mitigation: Incident Eradication",
+        "description": "Incidents are eradicated.",
+        "keywords": ["eradication", "malware removal", "threat removal", "remediation", "clean up", "threat eradication", "root cause removal", "system remediation"]
+    },
+    "RC.RP-01": {
+        "title": "Incident Recovery Plan Execution: Recovery Initiation",
+        "description": "The recovery portion of the incident response plan is executed once initiated from the incident response process.",
+        "keywords": ["recovery plan", "recovery execution", "business continuity", "disaster recovery", "recovery procedures", "system restoration", "incident recovery"]
+    },
+    "RC.RP-02": {
+        "title": "Incident Recovery Plan Execution: Recovery Actions",
+        "description": "Recovery actions are selected, scoped, prioritized, and performed.",
+        "keywords": ["recovery actions", "restoration", "recovery prioritization", "system recovery", "service restoration", "recovery scope", "recovery steps"]
+    },
+    "RC.RP-03": {
+        "title": "Incident Recovery Plan Execution: Backup Integrity Verification",
+        "description": "The integrity of backups and other restoration assets is verified before using them in restoration.",
+        "keywords": ["backup integrity", "backup verification", "restore verification", "backup validation", "integrity check", "restoration testing", "backup testing"]
+    },
+    "RC.RP-04": {
+        "title": "Incident Recovery Plan Execution: Post-Incident Operations",
+        "description": "Critical mission functions and cybersecurity risk management are considered to establish post-incident operational norms.",
+        "keywords": ["post-incident", "operational norms", "new normal", "improved baseline", "post-incident operations", "operational recovery", "mission continuity"]
+    },
+    "RC.RP-05": {
+        "title": "Incident Recovery Plan Execution: Asset Integrity Verification",
+        "description": "The integrity of restored assets is verified, systems and services are restored, and normal operating status is confirmed.",
+        "keywords": ["asset integrity", "system restoration", "service restoration", "integrity verification", "operational status", "restored systems", "recovery verification"]
+    },
+    "RC.RP-06": {
+        "title": "Incident Recovery Plan Execution: Incident Closure",
+        "description": "The end of incident recovery is declared based on criteria, and incident-related documentation is completed.",
+        "keywords": ["incident closure", "recovery completion", "close out", "incident documentation", "lessons learned", "post-incident report", "after action report"]
+    },
+    "RC.CO-03": {
+        "title": "Incident Recovery Communication: Recovery Progress Communication",
+        "description": "Recovery activities and progress in restoring operational capabilities are communicated to designated internal and external stakeholders.",
+        "keywords": ["recovery communication", "status updates", "recovery progress", "stakeholder updates", "incident updates", "operational status communication", "recovery notifications"]
+    },
+    "RC.CO-04": {
+        "title": "Incident Recovery Communication: Public Updates",
+        "description": "Public updates on incident recovery are shared using approved methods and messaging.",
+        "keywords": ["public communication", "public relations", "press release", "public updates", "media communication", "external communications", "approved messaging", "transparency"]
+    }
+}
