@@ -5,12 +5,12 @@ import csv
 import io
 import os
 import re
-import google.generativeai as genai
+from openai import OpenAI
 from flask import Flask, render_template, request, redirect, url_for, make_response, session
 from flask_session import Session
 from dotenv import load_dotenv
 
-load_dotenv()  # Load GEMINI_API_KEY from .env
+load_dotenv()  # Load GROQ_API_KEY from .env
 from reportlab.lib.pagesizes import letter, A4
 from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle
 from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
@@ -45,9 +45,17 @@ except (FileNotFoundError, json.JSONDecodeError) as e:
     print(f"Error loading NIST CSF controls: {e}")
     nist_csf_controls = {}
 
+try:
+    with open("iso_iec_29100_controls.json", "r") as f:
+        iso_29100_controls = json.load(f)
+except (FileNotFoundError, json.JSONDecodeError) as e:
+    print(f"Error loading ISO/IEC 29100 controls: {e}")
+    iso_29100_controls = {}
+
 frameworks = {
-    "iso27001": {"name": "ISO 27001", "controls": iso_controls},
-    "nistcsf":  {"name": "NIST CSF 2.0", "controls": nist_csf_controls}
+    "iso27001":  {"name": "ISO 27001", "controls": iso_controls},
+    "nistcsf":   {"name": "NIST CSF 2.0", "controls": nist_csf_controls},
+    "iso29100":  {"name": "ISO/IEC 29100:2024", "controls": iso_29100_controls}
 }
 
 # --- AI Recommendations Generator ---
@@ -59,13 +67,16 @@ def generate_ai_recommendations(gap_report, framework_controls, framework_name):
     if not missing_controls and not partial_controls:
         return {}, {}
 
-    # Build the list of controls to analyse (cap to avoid exceeding free-tier token limits)
+    # Send only half of missing and half of partial to stay within free-tier limits
+    missing_sample = list(missing_controls.items())[:max(1, len(missing_controls) // 2)][:5]
+    partial_sample = list(partial_controls.items())[:max(1, len(partial_controls) // 2)][:3]
+
     lines = []
-    for cid, data in list(missing_controls.items())[:10]:
-        desc = framework_controls.get(cid, {}).get('description', '')[:120]
+    for cid, data in missing_sample:
+        desc = framework_controls.get(cid, {}).get('description', '')[:80]
         lines.append(f"MISSING | {cid} | {data['title']} | {desc}")
-    for cid, data in list(partial_controls.items())[:5]:
-        desc = framework_controls.get(cid, {}).get('description', '')[:120]
+    for cid, data in partial_sample:
+        desc = framework_controls.get(cid, {}).get('description', '')[:80]
         lines.append(f"PARTIAL | {cid} | {data['title']} | {desc}")
 
     controls_text = "\n".join(lines)
@@ -95,16 +106,21 @@ Return a single JSON object with exactly this structure (no markdown, no explana
 
 Only include controls listed above. Tailor each recommendation to that specific control."""
 
-    api_key = os.environ.get('GEMINI_API_KEY')
+    api_key = os.environ.get('GROQ_API_KEY')
     if not api_key:
-        print("DEBUG: GEMINI_API_KEY is not set or not loaded from .env")
+        print("DEBUG: GROQ_API_KEY is not set or not loaded from .env")
         return {}, {}
 
     try:
-        genai.configure(api_key=api_key)
-        model = genai.GenerativeModel('gemini-2.0-flash-lite')
-        response = model.generate_content(prompt)
-        text = response.text
+        client = OpenAI(
+            api_key=api_key,
+            base_url="https://api.groq.com/openai/v1"
+        )
+        response = client.chat.completions.create(
+            model="llama-3.3-70b-versatile",
+            messages=[{"role": "user", "content": prompt}]
+        )
+        text = response.choices[0].message.content
 
         # Extract JSON — strip any accidental markdown fences
         json_match = re.search(r'\{.*\}', text, re.DOTALL)
@@ -112,7 +128,7 @@ Only include controls listed above. Tailor each recommendation to that specific 
             result = json.loads(json_match.group())
             return result.get('missing', {}), result.get('partial', {})
         else:
-            print(f"DEBUG: Could not find JSON in Gemini response: {text[:200]}")
+            print(f"DEBUG: Could not find JSON in Grok response: {text[:200]}")
     except Exception as e:
         print(f"DEBUG: AI recommendations error: {e}")
 
@@ -271,58 +287,219 @@ def create_report_pdf(gap_report, framework_name, stats):
     return buffer
 
 def create_recommendations_pdf(missing_controls, partial_controls, stats):
-    """Generate PDF for recommendations"""
+    """Generate a styled PDF for recommendations with navy theme"""
     buffer = io.BytesIO()
-    doc = SimpleDocTemplate(buffer, pagesize=A4)
-    styles = getSampleStyleSheet()
-    story = []
-    
-    # Title
-    title_style = ParagraphStyle(
-        'CustomTitle',
-        parent=styles['Heading1'],
-        fontSize=20,
-        spaceAfter=30,
-        alignment=1
+    doc = SimpleDocTemplate(
+        buffer, pagesize=A4,
+        leftMargin=0.6*inch, rightMargin=0.6*inch,
+        topMargin=0.6*inch, bottomMargin=0.6*inch
     )
-    story.append(Paragraph("Policy Recommendations Report", title_style))
-    story.append(Paragraph(f"Generated on: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}", styles['Normal']))
-    story.append(Spacer(1, 20)) 
-    
-    # Summary
-    story.append(Paragraph("Executive Summary", styles['Heading2']))
-    summary_text = f"""
-    This report provides detailed recommendations for addressing compliance gaps identified in your organization's policies.
-    A total of {len(missing_controls) + len(partial_controls)} recommendations have been generated to improve your security posture.
-    """
-    story.append(Paragraph(summary_text, styles['Normal']))
-    story.append(Spacer(1, 20))
-    
-    # Missing Controls Recommendations
+
+    # Colours
+    NAVY         = colors.HexColor('#0a1628')
+    BLUE_ACCENT  = colors.HexColor('#3b82f6')
+    BLUE_LIGHT   = colors.HexColor('#93c5fd')
+    RED_DARK     = colors.HexColor('#dc2626')
+    RED_LIGHT    = colors.HexColor('#fee2e2')
+    ORANGE_DARK  = colors.HexColor('#d97706')
+    ORANGE_LIGHT = colors.HexColor('#fef3c7')
+    WHITE        = colors.white
+    LIGHT_GREY   = colors.HexColor('#f1f5f9')
+    MID_GREY     = colors.HexColor('#94a3b8')
+    DARK_GREY    = colors.HexColor('#1e293b')
+
+    # Styles — all defined once, no duplicates
+    st_title   = ParagraphStyle('rp_title',   fontSize=22, textColor=WHITE,       fontName='Helvetica-Bold', alignment=1)
+    st_sub     = ParagraphStyle('rp_sub',     fontSize=11, textColor=BLUE_LIGHT,  alignment=1)
+    st_meta    = ParagraphStyle('rp_meta',    fontSize=9,  textColor=BLUE_LIGHT,  alignment=1)
+    st_exec    = ParagraphStyle('rp_exec',    fontSize=10, textColor=DARK_GREY,   leading=15)
+    st_banner  = ParagraphStyle('rp_banner',  fontSize=13, textColor=WHITE,       fontName='Helvetica-Bold', leading=16)
+    st_badge   = ParagraphStyle('rp_badge',   fontSize=9,  textColor=WHITE,       fontName='Helvetica-Bold')
+    st_ctitle  = ParagraphStyle('rp_ctitle',  fontSize=11, textColor=DARK_GREY,   fontName='Helvetica-Bold', spaceAfter=2)
+    st_rlabel  = ParagraphStyle('rp_rlabel',  fontSize=8,  textColor=BLUE_ACCENT, fontName='Helvetica-Bold', spaceBefore=6, spaceAfter=2)
+    st_rtext   = ParagraphStyle('rp_rtext',   fontSize=9,  textColor=DARK_GREY,   leading=14, spaceAfter=4)
+    st_slabel  = ParagraphStyle('rp_slabel',  fontSize=8,  textColor=MID_GREY,    fontName='Helvetica-Bold', spaceBefore=4, spaceAfter=2)
+    st_step    = ParagraphStyle('rp_step',    fontSize=9,  textColor=DARK_GREY,   leading=13, spaceAfter=2, leftIndent=12)
+    st_statval = ParagraphStyle('rp_statval', fontSize=20, textColor=DARK_GREY,   fontName='Helvetica-Bold', alignment=1)
+    st_statlbl = ParagraphStyle('rp_statlbl', fontSize=8,  textColor=MID_GREY,    alignment=1)
+    st_footer  = ParagraphStyle('rp_footer',  fontSize=8,  textColor=MID_GREY,    alignment=1)
+
+    story = []
+    total     = len(missing_controls) + len(partial_controls)
+    generated = datetime.now().strftime('%B %d, %Y  %H:%M')
+    W = 6.8 * inch  # usable page width
+
+    # ── HEADER ───────────────────────────────────────────────────────
+    header = Table(
+        [
+            [Paragraph('GapMate', st_title)],
+            [Paragraph('AI-Powered Compliance Recommendations', st_sub)],
+            [Paragraph('Generated: ' + generated, st_meta)],
+        ],
+        colWidths=[W]
+    )
+    header.setStyle(TableStyle([
+        ('BACKGROUND',    (0, 0), (-1, -1), NAVY),
+        ('ALIGN',         (0, 0), (-1, -1), 'CENTER'),
+        ('TOPPADDING',    (0, 0), (-1, -1), 10),
+        ('BOTTOMPADDING', (0, 0), (-1, -1), 10),
+        ('LEFTPADDING',   (0, 0), (-1, -1), 20),
+        ('RIGHTPADDING',  (0, 0), (-1, -1), 20),
+    ]))
+    story.append(header)
+    story.append(Spacer(1, 12))
+
+    # ── STATS ROW ────────────────────────────────────────────────────
+    col_w = W / 3
+    stats_table = Table(
+        [[
+            Paragraph(str(len(missing_controls)), st_statval),
+            Paragraph(str(len(partial_controls)),  st_statval),
+            Paragraph(str(total),                  st_statval),
+        ],
+        [
+            Paragraph('Missing Controls',      st_statlbl),
+            Paragraph('Partial Controls',       st_statlbl),
+            Paragraph('Total Recommendations',  st_statlbl),
+        ]],
+        colWidths=[col_w, col_w, col_w]
+    )
+    stats_table.setStyle(TableStyle([
+        ('BACKGROUND',    (0, 0), (0, -1), RED_LIGHT),
+        ('BACKGROUND',    (1, 0), (1, -1), ORANGE_LIGHT),
+        ('BACKGROUND',    (2, 0), (2, -1), LIGHT_GREY),
+        ('ALIGN',         (0, 0), (-1, -1), 'CENTER'),
+        ('VALIGN',        (0, 0), (-1, -1), 'MIDDLE'),
+        ('TOPPADDING',    (0, 0), (-1, -1), 10),
+        ('BOTTOMPADDING', (0, 0), (-1, -1), 10),
+        ('GRID',          (0, 0), (-1, -1), 0.5, WHITE),
+    ]))
+    story.append(stats_table)
+    story.append(Spacer(1, 12))
+
+    # ── EXECUTIVE SUMMARY ────────────────────────────────────────────
+    exec_text = (
+        'This report provides AI-generated recommendations for <b>' + str(total) + '</b> compliance '
+        'gaps: <b>' + str(len(missing_controls)) + '</b> missing controls and '
+        '<b>' + str(len(partial_controls)) + '</b> partially covered controls. '
+        'Each entry includes specific implementation steps to strengthen your security posture.'
+    )
+    exec_box = Table([[Paragraph(exec_text, st_exec)]], colWidths=[W])
+    exec_box.setStyle(TableStyle([
+        ('BACKGROUND',    (0, 0), (-1, -1), LIGHT_GREY),
+        ('TOPPADDING',    (0, 0), (-1, -1), 12),
+        ('BOTTOMPADDING', (0, 0), (-1, -1), 12),
+        ('LEFTPADDING',   (0, 0), (-1, -1), 14),
+        ('RIGHTPADDING',  (0, 0), (-1, -1), 14),
+        ('LINEABOVE',     (0, 0), (-1, 0),  2, BLUE_ACCENT),
+    ]))
+    story.append(exec_box)
+    story.append(Spacer(1, 16))
+
+    # ── SECTION BANNER helper ────────────────────────────────────────
+    def section_banner(text, bg):
+        t = Table([[Paragraph(text, st_banner)]], colWidths=[W])
+        t.setStyle(TableStyle([
+            ('BACKGROUND',    (0, 0), (-1, -1), bg),
+            ('TOPPADDING',    (0, 0), (-1, -1), 10),
+            ('BOTTOMPADDING', (0, 0), (-1, -1), 10),
+            ('LEFTPADDING',   (0, 0), (-1, -1), 14),
+            ('RIGHTPADDING',  (0, 0), (-1, -1), 14),
+        ]))
+        return t
+
+    # ── CONTROL CARD helper ──────────────────────────────────────────
+    def control_card(control_id, data, accent):
+        rows = []
+
+        # Header row: badge | title
+        badge_cell = Table(
+            [[Paragraph(control_id, st_badge)]],
+            colWidths=[0.9 * inch]
+        )
+        badge_cell.setStyle(TableStyle([
+            ('BACKGROUND',    (0, 0), (-1, -1), accent),
+            ('TOPPADDING',    (0, 0), (-1, -1), 3),
+            ('BOTTOMPADDING', (0, 0), (-1, -1), 3),
+            ('LEFTPADDING',   (0, 0), (-1, -1), 6),
+            ('RIGHTPADDING',  (0, 0), (-1, -1), 6),
+        ]))
+        hdr = Table(
+            [[badge_cell, Paragraph(data.get('title', ''), st_ctitle)]],
+            colWidths=[1.0 * inch, W - 1.2 * inch]
+        )
+        hdr.setStyle(TableStyle([
+            ('VALIGN',        (0, 0), (-1, -1), 'MIDDLE'),
+            ('LEFTPADDING',   (0, 0), (-1, -1), 0),
+            ('RIGHTPADDING',  (0, 0), (-1, -1), 0),
+            ('TOPPADDING',    (0, 0), (-1, -1), 0),
+            ('BOTTOMPADDING', (0, 0), (-1, -1), 4),
+        ]))
+        rows.append([hdr])
+
+        # Recommendation
+        rows.append([Paragraph('RECOMMENDATION', st_rlabel)])
+        rows.append([Paragraph(data.get('recommendation', ''), st_rtext)])
+
+        # Steps
+        steps = data.get('steps', [])
+        if steps:
+            rows.append([Paragraph('IMPLEMENTATION STEPS', st_slabel)])
+            for i, step in enumerate(steps, 1):
+                rows.append([Paragraph('<b>' + str(i) + '.</b>  ' + step, st_step)])
+
+        inner = Table(rows, colWidths=[W - 0.4 * inch])
+        inner.setStyle(TableStyle([
+            ('TOPPADDING',    (0, 0), (-1, -1), 1),
+            ('BOTTOMPADDING', (0, 0), (-1, -1), 1),
+            ('LEFTPADDING',   (0, 0), (-1, -1), 0),
+            ('RIGHTPADDING',  (0, 0), (-1, -1), 0),
+        ]))
+
+        outer = Table([[inner]], colWidths=[W])
+        outer.setStyle(TableStyle([
+            ('BACKGROUND',    (0, 0), (-1, -1), WHITE),
+            ('TOPPADDING',    (0, 0), (-1, -1), 10),
+            ('BOTTOMPADDING', (0, 0), (-1, -1), 10),
+            ('LEFTPADDING',   (0, 0), (-1, -1), 12),
+            ('RIGHTPADDING',  (0, 0), (-1, -1), 12),
+            ('BOX',           (0, 0), (-1, -1), 0.5, MID_GREY),
+            ('LINEABOVE',     (0, 0), (-1, 0),  3,   accent),
+        ]))
+        return outer
+
+    # ── MISSING CONTROLS ─────────────────────────────────────────────
     if missing_controls:
-        story.append(Paragraph("Missing Controls Recommendations", styles['Heading2']))
-        for control_id, data in missing_controls.items():
-            story.append(Paragraph(f"Control {control_id}: {data['title']}", styles['Heading3']))
-            story.append(Paragraph(f"<b>Recommendation:</b> {data['recommendation']}", styles['Normal']))
-            story.append(Paragraph("<b>Implementation Steps:</b>", styles['Normal']))
-            
-            for i, step in enumerate(data['steps'], 1):
-                story.append(Paragraph(f"{i}. {step}", styles['Normal']))
-            story.append(Spacer(1, 15))
-    
-    # Partial Controls Recommendations
+        story.append(section_banner('!! Missing Controls  -  High Priority', RED_DARK))
+        story.append(Spacer(1, 8))
+        for cid, data in missing_controls.items():
+            story.append(control_card(cid, data, RED_DARK))
+            story.append(Spacer(1, 8))
+
+    # ── PARTIAL CONTROLS ─────────────────────────────────────────────
     if partial_controls:
-        story.append(Paragraph("Partial Controls Enhancement", styles['Heading2']))
-        for control_id, data in partial_controls.items():
-            story.append(Paragraph(f"Control {control_id}: {data['title']}", styles['Heading3']))
-            story.append(Paragraph(f"<b>Recommendation:</b> {data['recommendation']}", styles['Normal']))
-            story.append(Paragraph("<b>Enhancement Steps:</b>", styles['Normal']))
-            
-            for i, step in enumerate(data['steps'], 1):
-                story.append(Paragraph(f"{i}. {step}", styles['Normal']))
-            story.append(Spacer(1, 15))
-    
-    # Build PDF
+        story.append(Spacer(1, 6))
+        story.append(section_banner('>> Partial Controls  -  Medium Priority', ORANGE_DARK))
+        story.append(Spacer(1, 8))
+        for cid, data in partial_controls.items():
+            story.append(control_card(cid, data, ORANGE_DARK))
+            story.append(Spacer(1, 8))
+
+    # ── FOOTER ───────────────────────────────────────────────────────
+    story.append(Spacer(1, 16))
+    divider = Table([['']], colWidths=[W])
+    divider.setStyle(TableStyle([
+        ('LINEABOVE',     (0, 0), (-1, 0), 1, BLUE_ACCENT),
+        ('TOPPADDING',    (0, 0), (-1, -1), 0),
+        ('BOTTOMPADDING', (0, 0), (-1, -1), 0),
+    ]))
+    story.append(divider)
+    story.append(Spacer(1, 4))
+    story.append(Paragraph(
+        'GapMate - AI-Powered Compliance Analysis  |  Generated on ' + generated + '  |  Confidential',
+        st_footer
+    ))
+
     doc.build(story)
     buffer.seek(0)
     return buffer

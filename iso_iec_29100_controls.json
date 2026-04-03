@@ -1,0 +1,57 @@
+{
+    "29100-6.2": {
+        "title": "Consent and Choice",
+        "description": "PII principals should be given the ability to consent to or withhold consent for the processing of their PII, and to provide or withdraw choices such as opting in or opting out. When consent is required as a legal basis, it must be freely given, specific, informed, and unambiguous. Organizations shall provide mechanisms for PII principals to express explicit, prior consent before their PII is processed for a given purpose, and allow withdrawal of consent at any time.",
+        "keywords": ["consent", "opt-in", "opt-out", "withdrawal", "informed consent", "explicit consent", "freely given", "choice", "permission", "agreement", "authorize", "authorization", "data subject consent", "consent mechanism", "revoke consent", "withdraw consent"]
+    },
+    "29100-6.3": {
+        "title": "Purpose Legitimacy and Specification",
+        "description": "Purposes for the processing of PII shall be specified, explicit, and legitimate at the time of collection or before. PII shall be processed only in ways compatible with those specified purposes. Processing of PII shall have a legitimate basis, such as consent of the PII principal, contractual necessity, legal obligation, vital interests, public task, or legitimate interests of the controller. Secondary purposes must also be specified and legitimate.",
+        "keywords": ["purpose", "purpose specification", "legitimate purpose", "lawful basis", "legal basis", "specified purpose", "explicit purpose", "secondary purpose", "purpose limitation", "purpose definition", "data processing purpose", "processing purpose", "legitimate interest", "compatible purpose"]
+    },
+    "29100-6.4": {
+        "title": "Collection Limitation",
+        "description": "The collection of PII shall be limited to what is necessary for the specified, explicit, and legitimate purposes. PII shall be collected by lawful and fair means and, where appropriate, with the knowledge or consent of the PII principal. Organizations shall not collect PII in excess of what is required to fulfill the stated purpose, and shall avoid collecting unsolicited PII unless it serves a legitimate need.",
+        "keywords": ["collection limitation", "data collection", "minimum necessary", "lawful collection", "fair collection", "unsolicited data", "collection restriction", "data gathering", "information collection", "PII collection", "limit collection", "necessary data", "relevant data", "adequate collection"]
+    },
+    "29100-6.5": {
+        "title": "Data Minimization",
+        "description": "PII that is processed shall be adequate, relevant, and limited to what is necessary in relation to the specified purposes. Organizations shall implement data minimization techniques to ensure that only the minimum amount of PII required is retained, processed, or disclosed. Privacy enhancing technologies such as anonymization and pseudonymization shall be considered to reduce the identifiability of PII wherever practicable.",
+        "keywords": ["data minimization", "minimization", "pseudonymization", "anonymization", "anonymized", "pseudonymized", "de-identification", "data reduction", "minimum data", "relevant data", "necessary processing", "privacy enhancing", "PET", "aggregation", "data reduction", "identifiability", "proportionality"]
+    },
+    "29100-6.6": {
+        "title": "Use, Retention and Disclosure Limitation",
+        "description": "PII shall be processed only for the purposes specified at the time of collection unless there is consent from the PII principal or a legal requirement to do otherwise. PII shall be retained only for as long as necessary to fulfill the specified purposes, and shall be disposed of securely thereafter. Disclosure of PII to third parties shall be limited to those who need it for specified purposes and under contractual or legal obligations to protect it.",
+        "keywords": ["retention", "retention period", "data retention", "retention policy", "disclosure", "third party disclosure", "data disposal", "secure deletion", "data destruction", "secondary use", "use limitation", "sharing restriction", "data sharing", "restricted use", "retention schedule", "storage limitation", "data lifecycle"]
+    },
+    "29100-6.7": {
+        "title": "Accuracy and Quality",
+        "description": "PII that is processed shall be accurate, complete, up-to-date, and relevant to the purpose for which it is used. Organizations shall implement procedures to verify and maintain the accuracy of PII throughout its lifecycle. PII principals should be provided with mechanisms to request correction or update of inaccurate or incomplete PII, and any necessary corrections shall be made in a timely manner.",
+        "keywords": ["accuracy", "data accuracy", "data quality", "completeness", "up-to-date", "data integrity", "correct data", "rectification", "data correction", "data update", "accurate records", "quality assurance", "data verification", "error correction", "data maintenance", "reliable data"]
+    },
+    "29100-6.8": {
+        "title": "Openness, Transparency and Notice",
+        "description": "Organizations shall provide PII principals with clear, transparent, and easily accessible information about their privacy policies and practices regarding the processing of PII. This includes notice about what PII is collected, for what purposes, how long it is retained, who it may be shared with, and what rights PII principals have. Privacy notices shall be written in plain language and made available prior to or at the time of PII collection.",
+        "keywords": ["transparency", "notice", "privacy notice", "privacy policy", "openness", "disclosure notice", "data subject rights", "plain language", "notification", "data processing notice", "inform", "information notice", "privacy information", "processing notice", "publicly available", "accessible policy", "clear notice"]
+    },
+    "29100-6.9": {
+        "title": "Individual Participation and Access",
+        "description": "PII principals shall have the right to access, review, and obtain a copy of their own PII held by an organization. Organizations shall respond to access requests within a reasonable time and at no excessive cost. PII principals shall also have the right to request correction, deletion, or restriction of processing of their PII, and organizations shall provide mechanisms to exercise these rights effectively.",
+        "keywords": ["individual access", "right of access", "subject access request", "data subject rights", "access request", "right to erasure", "right to deletion", "right to rectification", "data portability", "restrict processing", "individual rights", "access to data", "data subject access", "erasure", "right to object", "correction request", "deletion request"]
+    },
+    "29100-6.10": {
+        "title": "Accountability",
+        "description": "PII controllers shall be accountable for complying with applicable privacy principles and for the PII processing activities carried out under their control. Organizations shall designate responsibility for privacy management, implement privacy policies and procedures, conduct privacy impact assessments, maintain records of processing activities, and demonstrate compliance with applicable privacy requirements. Where PII is processed by a PII processor, the controller shall ensure appropriate contractual safeguards are in place.",
+        "keywords": ["accountability", "responsible", "privacy officer", "DPO", "data protection officer", "privacy program", "privacy governance", "privacy impact assessment", "PIA", "records of processing", "ROPA", "compliance program", "privacy management", "audit", "privacy audit", "accountability framework", "privacy responsibility", "data controller", "controller accountability"]
+    },
+    "29100-6.11": {
+        "title": "Information Security",
+        "description": "PII shall be protected by appropriate technical and organizational security measures against risks such as unauthorized access, disclosure, alteration, loss, or destruction. Security controls shall be commensurate with the sensitivity of the PII and the risks involved. Organizations shall implement access controls, encryption, pseudonymization, monitoring, and incident response procedures. Security measures shall be reviewed and updated regularly in response to emerging threats and vulnerabilities.",
+        "keywords": ["information security", "data security", "encryption", "access control", "security controls", "technical measures", "organizational measures", "unauthorized access", "data breach", "security breach", "privacy breach", "incident response", "security policy", "data protection", "confidentiality", "integrity", "availability", "security assessment", "vulnerability", "safeguards", "protective measures", "secure processing"]
+    },
+    "29100-6.12": {
+        "title": "Privacy Compliance",
+        "description": "Organizations shall comply with applicable privacy legislation, regulations, and other instruments that impose obligations related to the processing of PII. Organizations shall monitor changes in applicable privacy laws and regulations, assess their impact, and update policies and procedures accordingly. Compliance shall be demonstrated through regular audits, assessments, and reviews. Where cross-border transfers of PII occur, organizations shall ensure adequate protection is maintained in recipient jurisdictions.",
+        "keywords": ["privacy compliance", "regulatory compliance", "privacy law", "data protection law", "GDPR", "privacy regulation", "legal compliance", "compliance audit", "compliance monitoring", "cross-border transfer", "data transfer", "adequacy decision", "privacy audit", "regulatory requirements", "legal requirements", "privacy assessment", "compliance framework", "compliance review", "privacy certification", "privacy programme"]
+    }
+}
