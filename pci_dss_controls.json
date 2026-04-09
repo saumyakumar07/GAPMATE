@@ -1,0 +1,62 @@
+{
+    "PCI-REQ1": {
+        "title": "Install and Maintain a Firewall Configuration to Protect Cardholder Data",
+        "description": "Firewalls control computer traffic allowed into and out of an organization's network and into sensitive areas within the internal network. Organizations must establish and implement firewall and router configuration standards, build configurations that restrict all traffic from untrusted networks, prohibit direct public access between the Internet and the cardholder data environment, and install personal firewall software on employee devices.",
+        "keywords": ["firewall", "router", "network security", "cardholder data environment", "CDE", "inbound traffic", "outbound traffic", "untrusted network", "network configuration", "firewall rules", "firewall policy", "network segmentation", "DMZ", "firewall configuration standards", "rule sets"]
+    },
+    "PCI-REQ2": {
+        "title": "Do Not Use Vendor-Supplied Defaults for System Passwords and Other Security Parameters",
+        "description": "Vendor-supplied default passwords and settings are widely known and easily exploited. Organizations must change all vendor-supplied defaults, develop configuration standards for all system components, encrypt all non-console administrative access, maintain an inventory of system components in scope for PCI DSS, and ensure security policies are documented and known to all affected parties.",
+        "keywords": ["default passwords", "vendor defaults", "system hardening", "configuration standards", "hardening standards", "change default", "system configuration", "secure configuration", "administrative access", "system inventory", "default accounts", "password policy", "strong cryptography", "baseline configuration"]
+    },
+    "PCI-REQ3": {
+        "title": "Protect Stored Cardholder Data",
+        "description": "Cardholder data should only be stored when absolutely necessary. Sensitive authentication data must never be stored after authorization. Organizations must limit data storage and retention, render PAN unreadable wherever stored using strong cryptography, mask PAN when displayed, protect cryptographic keys, and implement documented key management processes and procedures.",
+        "keywords": ["cardholder data", "stored data", "PAN", "primary account number", "data retention", "data storage", "encryption", "cryptography", "key management", "truncation", "masking", "tokenization", "sensitive authentication data", "full track data", "CVV", "data protection", "unreadable", "purge", "retention policy"]
+    },
+    "PCI-REQ4": {
+        "title": "Encrypt Transmission of Cardholder Data Across Open, Public Networks",
+        "description": "Cardholder data must be encrypted during transmission over open and public networks to prevent interception. Organizations must use strong cryptography and security protocols to safeguard sensitive cardholder data during transmission, ensure wireless networks use strong encryption, and never send unprotected PANs via end-user messaging technologies such as email or SMS.",
+        "keywords": ["encryption in transit", "transmission encryption", "TLS", "SSL", "strong cryptography", "public network", "open network", "wireless encryption", "secure transmission", "data in transit", "network transmission", "unprotected PAN", "encrypted communication", "protocol security", "HTTPS", "VPN", "cardholder data transmission"]
+    },
+    "PCI-REQ5": {
+        "title": "Protect All Systems Against Malware and Regularly Update Anti-Virus Software",
+        "description": "Malicious software exploits system vulnerabilities to steal cardholder data. Organizations must deploy anti-virus software on all systems commonly affected by malware, keep all anti-virus mechanisms current with regular scans and audit logs, ensure anti-virus cannot be disabled by users without management authorization, and document related security policies and procedures.",
+        "keywords": ["anti-virus", "antivirus", "malware", "malicious software", "anti-malware", "virus protection", "malware protection", "endpoint protection", "virus scan", "security software", "malware detection", "anti-virus update", "virus signatures", "threat protection", "malware prevention"]
+    },
+    "PCI-REQ6": {
+        "title": "Develop and Maintain Secure Systems and Applications",
+        "description": "Security vulnerabilities in systems and applications may allow criminals to access cardholder data. Organizations must establish a process to identify and rank security vulnerabilities, install security patches within one month of release, develop applications based on secure coding practices and PCI DSS, follow change control processes, prevent common coding vulnerabilities, and protect public-facing web applications against known attacks.",
+        "keywords": ["security patches", "patch management", "vulnerability management", "secure development", "SDLC", "secure coding", "change control", "web application firewall", "WAF", "penetration testing", "vulnerability scanning", "application security", "code review", "OWASP", "SQL injection", "XSS", "cross-site scripting", "software development lifecycle", "patch deployment"]
+    },
+    "PCI-REQ7": {
+        "title": "Restrict Access to Cardholder Data by Business Need-to-Know",
+        "description": "Critical data must only be accessible by authorized personnel. Organizations must limit access to system components and cardholder data to only those individuals whose job requires such access, establish access control systems that restrict access based on need-to-know with a default deny-all policy, and ensure security policies and procedures are documented and known to all affected parties.",
+        "keywords": ["need to know", "least privilege", "access control", "access restriction", "role-based access", "RBAC", "deny all", "access policy", "cardholder data access", "data access control", "access rights", "authorization", "privileged access", "access management", "minimum necessary access"]
+    },
+    "PCI-REQ8": {
+        "title": "Identify and Authenticate Access to System Components",
+        "description": "Assigning a unique identification to each person with access ensures that actions on critical data are traceable to known and authorized users. Organizations must implement proper user identification management, employ strong authentication methods, require multi-factor authentication for all remote and non-console administrative access, develop authentication policies, prohibit shared or generic IDs, and restrict database access.",
+        "keywords": ["authentication", "multi-factor authentication", "MFA", "two-factor authentication", "2FA", "user identification", "unique user ID", "password management", "strong password", "account management", "user accounts", "access credentials", "identity management", "biometric", "token", "smart card", "remote access authentication", "administrative access", "privileged accounts"]
+    },
+    "PCI-REQ9": {
+        "title": "Restrict Physical Access to Cardholder Data",
+        "description": "Physical access to data or systems housing cardholder data provides opportunities for unauthorized access and data theft. Organizations must use facility entry controls, implement visitor management procedures, control physical access for onsite personnel, manage media containing cardholder data, physically secure all media, maintain strict control over media distribution, storage, and accessibility, destroy media when no longer needed, and protect POS devices from tampering.",
+        "keywords": ["physical access", "physical security", "facility access", "access control", "visitor management", "badge", "ID badge", "media control", "physical media", "secure disposal", "media destruction", "POS device", "point of sale", "tamper detection", "physical barriers", "CCTV", "surveillance", "data center access", "server room", "clean desk"]
+    },
+    "PCI-REQ10": {
+        "title": "Track and Monitor All Access to Network Resources and Cardholder Data",
+        "description": "Logging mechanisms and the ability to track user activities are critical for forensics and vulnerability management. Organizations must implement audit trails linked to individual users, implement automated audit trails for all system components, record audit trail entries for all events, synchronize system clocks, secure audit trails from alteration, review logs at least daily, retain audit trail history for at least one year, and detect failures of critical security control systems.",
+        "keywords": ["audit logs", "audit trail", "logging", "log management", "monitoring", "SIEM", "log review", "user activity", "access logs", "event logging", "log retention", "security monitoring", "log analysis", "time synchronization", "NTP", "log integrity", "intrusion detection", "anomaly detection", "forensics", "accountability logging"]
+    },
+    "PCI-REQ11": {
+        "title": "Regularly Test Security Systems and Processes",
+        "description": "New vulnerabilities are continuously discovered. System components, processes, and custom software must be tested frequently to ensure security is maintained. Organizations must test for wireless access points quarterly, run internal and external network vulnerability scans at least quarterly, conduct penetration testing at least annually, use intrusion detection and prevention techniques, deploy change detection mechanisms for critical files, and ensure security policies are documented.",
+        "keywords": ["penetration testing", "vulnerability scanning", "security testing", "vulnerability assessment", "wireless scanning", "intrusion detection", "IDS", "IPS", "file integrity monitoring", "FIM", "security scan", "ASV scan", "external scan", "internal scan", "pen test", "security assessment", "network testing", "quarterly scan", "change detection", "security testing schedule"]
+    },
+    "PCI-REQ12": {
+        "title": "Maintain a Policy that Addresses Information Security for All Personnel",
+        "description": "A strong security policy sets the security tone for the entire organization and informs employees of their responsibilities. Organizations must establish, publish, maintain and disseminate a security policy reviewed at least annually, implement a risk assessment process, develop usage policies for critical technologies, define information security responsibilities for all personnel, implement a security awareness program, screen potential personnel prior to hire, maintain policies for managing service providers, and implement an incident response plan.",
+        "keywords": ["security policy", "information security policy", "risk assessment", "security awareness", "security training", "acceptable use policy", "AUP", "incident response", "incident response plan", "vendor management", "third party", "service provider", "background check", "personnel security", "security responsibilities", "security program", "annual review", "policy review", "security governance", "compliance program"]
+    }
+}

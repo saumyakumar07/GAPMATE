@@ -52,10 +52,18 @@ except (FileNotFoundError, json.JSONDecodeError) as e:
     print(f"Error loading ISO/IEC 29100 controls: {e}")
     iso_29100_controls = {}
 
+try:
+    with open("pci_dss_controls.json", "r") as f:
+        pci_dss_controls = json.load(f)
+except (FileNotFoundError, json.JSONDecodeError) as e:
+    print(f"Error loading PCI DSS controls: {e}")
+    pci_dss_controls = {}
+
 frameworks = {
-    "iso27001":  {"name": "ISO 27001", "controls": iso_controls},
-    "nistcsf":   {"name": "NIST CSF 2.0", "controls": nist_csf_controls},
-    "iso29100":  {"name": "ISO/IEC 29100:2024", "controls": iso_29100_controls}
+    "iso27001":  {"name": "ISO 27001",           "controls": iso_controls},
+    "nistcsf":   {"name": "NIST CSF 2.0",        "controls": nist_csf_controls},
+    "iso29100":  {"name": "ISO/IEC 29100:2024",  "controls": iso_29100_controls},
+    "pcidss":    {"name": "PCI DSS v3.2.1",      "controls": pci_dss_controls}
 }
 
 # --- AI Recommendations Generator ---
